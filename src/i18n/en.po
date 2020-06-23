@@ -29,7 +29,7 @@ msgstr ""
 msgid "Accounts"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:154
+#: src/components/modals/SendModal.vue:146
 msgid "Add a public message..."
 msgstr ""
 
@@ -37,7 +37,7 @@ msgstr ""
 msgid "Add Account"
 msgstr ""
 
-#: src/components/AddressList.vue:35
+#: src/components/AddressList.vue:17
 msgid "Add Address"
 msgstr ""
 
@@ -103,7 +103,7 @@ msgstr ""
 msgid "Buy NIM"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:179
+#: src/components/modals/SendModal.vue:171
 msgid "By adding a transaction fee, you can influence how fast your transaction will be processed."
 msgstr ""
 
@@ -125,7 +125,11 @@ msgstr ""
 msgid "Change password"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:169
+#: src/components/modals/SendModal.vue:36
+msgid "Choose a Recipient"
+msgstr ""
+
+#: src/components/modals/SendModal.vue:161
 msgid "Choose an Address"
 msgstr ""
 
@@ -162,7 +166,6 @@ msgid "Consensus"
 msgstr ""
 
 #: src/components/ContactShortcuts.vue:5
-#: src/components/modals/SendModal.vue:36
 msgid "Contacts"
 msgstr ""
 
@@ -202,7 +205,15 @@ msgstr ""
 msgid "Developer"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:485
+#: src/components/ContactBook.vue:40
+msgid "Done"
+msgstr ""
+
+#: src/components/ContactBook.vue:37
+msgid "Edit contacts"
+msgstr ""
+
+#: src/components/modals/SendModal.vue:478
 msgid "Edit transaction"
 msgstr ""
 
@@ -242,7 +253,7 @@ msgstr ""
 msgid "Faucet unavailable (wrong network)"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:136
+#: src/components/modals/SendModal.vue:128
 msgid "fee"
 msgstr ""
 
@@ -308,7 +319,7 @@ msgstr ""
 msgid "In cooperation with"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:144
+#: src/components/modals/SendModal.vue:136
 msgid "Insufficient balance."
 msgstr ""
 
@@ -365,8 +376,12 @@ msgid ""
 "are supported by new Accounts only."
 msgstr ""
 
-#: src/components/modals/SendModal.vue:57
+#: src/components/modals/SendModal.vue:49
 msgid "Name this contact..."
+msgstr ""
+
+#: src/components/ContactBook.vue:27
+msgid "Name your contact"
 msgstr ""
 
 #: src/components/layouts/Sidebar.vue:43
@@ -455,7 +470,7 @@ msgstr ""
 msgid "Request failed"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:484
+#: src/components/modals/SendModal.vue:477
 msgid "Retry"
 msgstr ""
 
@@ -489,8 +504,8 @@ msgstr ""
 msgid "Send"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:111
-#: src/components/modals/SendModal.vue:146
+#: src/components/modals/SendModal.vue:103
+#: src/components/modals/SendModal.vue:138
 msgid "Send all"
 msgstr ""
 
@@ -503,7 +518,7 @@ msgid "send and receive transactions."
 msgstr ""
 
 #: src/components/modals/SendModal.vue:10
-#: src/components/modals/SendModal.vue:164
+#: src/components/modals/SendModal.vue:156
 msgid "Send Transaction"
 msgstr ""
 
@@ -511,15 +526,15 @@ msgstr ""
 msgid "Send, receive and hold BTC in your wallet."
 msgstr ""
 
-#: src/components/modals/SendModal.vue:481
+#: src/components/modals/SendModal.vue:474
 msgid "Sending Transaction"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:512
+#: src/components/modals/SendModal.vue:505
 msgid "Sent {nim} NIM"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:508
+#: src/components/modals/SendModal.vue:501
 msgid "Sent {nim} NIM to {name}"
 msgstr ""
 
@@ -527,12 +542,12 @@ msgstr ""
 msgid "sent at {dateAndTime}"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:66
-#: src/components/modals/SendModal.vue:77
+#: src/components/modals/SendModal.vue:58
+#: src/components/modals/SendModal.vue:69
 msgid "Set Amount"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:106
+#: src/components/modals/SendModal.vue:98
 msgid "Set fee"
 msgstr ""
 
@@ -558,6 +573,10 @@ msgstr ""
 msgid "Share your payment link"
 msgstr ""
 
+#: src/components/ContactBook.vue:13
+msgid "Show all my addresses"
+msgstr ""
+
 #: src/components/layouts/Settings.vue:29
 msgid "Shown Decimals"
 msgstr ""
@@ -566,11 +585,11 @@ msgstr ""
 msgid "Signup"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:532
+#: src/components/modals/SendModal.vue:525
 msgid "Something went wrong"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:177
+#: src/components/modals/SendModal.vue:169
 msgid "Speed up your transaction"
 msgstr ""
 
@@ -662,7 +681,7 @@ msgstr ""
 msgid "You now own crypto!"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:140
+#: src/components/modals/SendModal.vue:132
 msgid "You will send {amount} NIM"
 msgstr ""
 
