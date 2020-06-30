@@ -64,7 +64,7 @@ msgstr ""
 msgid "all"
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:45
+#: src/components/modals/WelcomeModal.vue:49
 msgid "All in one easy place."
 msgstr ""
 
@@ -77,7 +77,7 @@ msgstr ""
 msgid "Always backup your Recovery Words, Password and Login Files."
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:39
+#: src/components/modals/WelcomeModal.vue:41
 msgid "And {BTC}, the gold standard of crypto and a sound store of value."
 msgstr ""
 
@@ -175,6 +175,7 @@ msgstr ""
 #: src/components/LegacyAccountNotice.vue:21
 #: src/components/LegacyAccountNotice.vue:28
 #: src/components/modals/TradeModal.vue:93
+#: src/components/modals/WelcomeModal.vue:40
 msgid "Coming soon"
 msgstr ""
 
@@ -182,7 +183,7 @@ msgstr ""
 msgid "Congrats"
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:20
+#: src/components/modals/WelcomeModal.vue:21
 msgid "Connect directly to the blockchain – be independent from any middleman."
 msgstr ""
 
@@ -199,11 +200,11 @@ msgid "Contacts"
 msgstr ""
 
 #: src/components/modals/MigrationWelcomeModal.vue:83
-#: src/components/modals/WelcomeModal.vue:89
+#: src/components/modals/WelcomeModal.vue:94
 msgid "Continue"
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:96
+#: src/components/modals/WelcomeModal.vue:101
 msgid "Continue to Login File"
 msgstr ""
 
@@ -244,11 +245,11 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:76
+#: src/components/modals/WelcomeModal.vue:81
 msgid "Download it and store it safely. Don’t share it – don’t lose it."
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:25
+#: src/components/modals/WelcomeModal.vue:26
 msgid "Download your Login File"
 msgstr ""
 
@@ -347,7 +348,7 @@ msgid "Get NIM on {exchange}"
 msgstr ""
 
 #: src/components/modals/BetaNoticeModal.vue:45
-#: src/components/modals/WelcomeModal.vue:92
+#: src/components/modals/WelcomeModal.vue:97
 msgid "Got it"
 msgstr ""
 
@@ -403,7 +404,7 @@ msgstr ""
 msgid "Invite a friend with a"
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:62
+#: src/components/modals/WelcomeModal.vue:67
 msgid "It is fast, safe and makes you truly independent."
 msgstr ""
 
@@ -464,7 +465,7 @@ msgstr ""
 msgid "Network"
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:27
+#: src/components/modals/WelcomeModal.vue:28
 msgid "Nimiq does not store your personal data. Use your Login File to log in."
 msgstr ""
 
@@ -504,7 +505,7 @@ msgstr ""
 msgid "One Account, many Addresses"
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:93
+#: src/components/modals/WelcomeModal.vue:98
 msgid "One more thing"
 msgstr ""
 
@@ -609,7 +610,7 @@ msgstr ""
 msgid "Send and receive NIM without a middleman and enjoy true decentralization."
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:59
+#: src/components/modals/WelcomeModal.vue:64
 msgid "Send and receive transactions directly on the blockchain."
 msgstr ""
 
@@ -630,11 +631,11 @@ msgstr ""
 msgid "Sending Transaction"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:505
+#: src/components/modals/SendModal.vue:509
 msgid "Sent {nim} NIM"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:501
+#: src/components/modals/SendModal.vue:505
 msgid "Sent {nim} NIM to {name}"
 msgstr ""
 
@@ -681,11 +682,11 @@ msgstr ""
 msgid "Signup"
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:99
+#: src/components/modals/WelcomeModal.vue:104
 msgid "Skip for now"
 msgstr ""
 
-#: src/components/modals/SendModal.vue:525
+#: src/components/modals/SendModal.vue:520
 msgid "Something went wrong"
 msgstr ""
 
@@ -706,7 +707,7 @@ msgid "Starting with EU bank accounts in Q3 2020."
 msgstr ""
 
 #: src/components/modals/WelcomeModal.vue:13
-msgid "Store, send and receive NIM and BTC."
+msgid "Store, send and receive NIM."
 msgstr ""
 
 #: src/components/modals/MigrationWelcomeModal.vue:7
@@ -719,7 +720,7 @@ msgstr ""
 msgid "The new Login Files are an easy and convenient way to gain access to your Account and its Addresses."
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:56
+#: src/components/modals/WelcomeModal.vue:61
 msgid "The Nimiq wallet is more than a web-wallet, it is a network node."
 msgstr ""
 
@@ -765,11 +766,11 @@ msgstr ""
 msgid "Unclaimed Cashlink"
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:34
+#: src/components/modals/WelcomeModal.vue:35
 msgid "Use {NIM}, the super performant and browser- based payment coin."
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:79
+#: src/components/modals/WelcomeModal.vue:84
 msgid "Use it to access your account from any device."
 msgstr ""
 
@@ -815,11 +816,11 @@ msgstr ""
 msgid "Your browser connects directly to a set of peers from all around the world. This makes you a first-class citizen of the blockchain."
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:18
+#: src/components/modals/WelcomeModal.vue:19
 msgid "Your browser is a node"
 msgstr ""
 
-#: src/components/modals/WelcomeModal.vue:73
+#: src/components/modals/WelcomeModal.vue:78
 msgid "Your Login File, in combination with your password, grants access."
 msgstr ""
 
