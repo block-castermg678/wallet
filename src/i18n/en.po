@@ -327,6 +327,10 @@ msgstr ""
 msgid "For beginners"
 msgstr ""
 
+#: src/components/modals/BetaNoticeModal.vue:22
+msgid "forum thread"
+msgstr ""
+
 #: src/components/NetworkMap.vue:29
 msgid "Full Node"
 msgstr ""
@@ -353,7 +357,7 @@ msgstr ""
 msgid "Got feedback? Found a bug?"
 msgstr ""
 
-#: src/components/modals/BetaNoticeModal.vue:42
+#: src/components/modals/BetaNoticeModal.vue:25
 #: src/components/modals/WelcomeModal.vue:97
 msgid "Got it"
 msgstr ""
@@ -376,6 +380,10 @@ msgstr ""
 
 #: src/components/modals/MigrationWelcomeModal.vue:33
 msgid "hold, manage and aggregate Addresses."
+msgstr ""
+
+#: src/components/modals/BetaNoticeModal.vue:18
+msgid "If you find a bug or have feedback, please share it in this {forum-thread}."
 msgstr ""
 
 #: src/components/layouts/Settings.vue:45
@@ -745,8 +753,8 @@ msgstr ""
 msgid "The Nimiq wallet is more than a web-wallet, it is a network node."
 msgstr ""
 
-#: src/components/modals/BetaNoticeModal.vue:36
-msgid "The old {NimiqSafe} remains available but will be replaced by the new Nimiq Wallet eventually."
+#: src/components/modals/BetaNoticeModal.vue:16
+msgid "The Wallet is still in Beta. Your funds are safe, there just might be some visual issues."
 msgstr ""
 
 #: src/components/modals/TradeModal.vue:8
@@ -764,10 +772,6 @@ msgstr ""
 #: src/components/TransactionList.vue:249
 #: src/components/TransactionList.vue:271
 msgid "This month"
-msgstr ""
-
-#: src/components/modals/BetaNoticeModal.vue:34
-msgid "This next-gen browser wallet will feature staking, buying/selling and BTC support!"
 msgstr ""
 
 #: src/components/AccountBalance.vue:4
@@ -799,10 +803,10 @@ msgstr ""
 msgid "Use it to access your account from any device."
 msgstr ""
 
-#: src/components/modals/BetaNoticeModal.vue:31
+#: src/components/modals/BetaNoticeModal.vue:13
 msgid ""
-"Welcome to the new\n"
-"Nimiq Wallet"
+"Welcome to the\n"
+"new Nimiq Wallet"
 msgstr ""
 
 #: src/components/modals/MigrationWelcomeModal.vue:84
