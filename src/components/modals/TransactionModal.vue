@@ -130,7 +130,7 @@
                         v-else-if="hubCashlink && hubCashlink.value"
                         class="nq-button-s manage-cashlink"
                         @click="manageCashlink(hubCashlink.address)"
-                        @mousedown.prevent>Show Link</button>
+                        @mousedown.prevent>{{ $t('Show Link') }}</button>
                 </div>
             </div>
 

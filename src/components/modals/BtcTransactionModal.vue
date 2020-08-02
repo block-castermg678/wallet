@@ -1,0 +1,651 @@
+<template>
+    <Modal class="transaction-modal" :class="{'value-masked': amountsHidden}">
+        <PageHeader :class="{'inline-header': !peerLabel}">
+
+            <i18n v-if="isIncoming" path="Transaction from {address}" :tag="false">
+                <template v-slot:address>
+                    <label><i>&nbsp;</i>{{
+                        peerLabel || peerAddresses[0].substring(0, 6)
+                    }}</label>
+                </template>
+            </i18n>
+
+            <i18n v-else path="Transaction to {address}" :tag="false">
+                <template v-slot:address>
+                    <label><i>&nbsp;</i>{{
+                        peerLabel || peerAddresses[0].substring(0, 6)
+                    }}</label>
+                </template>
+            </i18n>
+
+            <span
+                v-if="state === TransactionState.NEW || state === TransactionState.PENDING"
+                slot="more"
+                class="nq-light-blue flex-row"
+            >
+                <CircleSpinner/>
+                {{ $t('Pending...') }}
+            </span>
+            <span
+                v-else-if="state === TransactionState.EXPIRED || state === TransactionState.INVALIDATED"
+                slot="more"
+                class="nq-red failed flex-row"
+            >
+                <CrossIcon/>
+                {{ state === TransactionState.EXPIRED ? $t('Expired') : $t('Failed') }}
+            </span>
+            <span v-else slot="more" class="date" :class="isIncoming ? 'nq-green' : 'opacity-60'">
+                <i18n v-if="isIncoming" path="received at {dateAndTime}" :tag="false">
+                    <template v-slot:dateAndTime>
+                        {{ datum }} <strong>&middot;</strong> {{ time }}
+                    </template>
+                </i18n>
+                <i18n v-else path="sent at {dateAndTime}" :tag="false">
+                    <template v-slot:dateAndTime>
+                        {{ datum }} <strong>&middot;</strong> {{ time }}
+                    </template>
+                </i18n>
+            </span>
+        </PageHeader>
+        <PageBody class="flex-column" :class="state">
+            <div v-if="isIncoming" class="flex-row sender-recipient">
+                <div class="address-info flex-column">
+                    <Avatar :label="peerLabel"/>
+                    <!-- <input type="text" class="nq-input-s vanishing"
+                        v-if="peerIsContact || !peerLabel"
+                        :placeholder="$t('Unknown')"
+                        :value="peerLabel || ''"
+                        @input="setContact(peerAddress, $event.target.value)"
+                    /> -->
+                    <span class="label" :class="{'unlabelled': !peerLabel}">{{ peerLabel || $t('Unknown') }}</span>
+                    <Copyable v-for="address in peerAddresses" :key="address" :text="address">
+                        <ShortAddress :address="address"/>
+                    </Copyable>
+                </div>
+                <ArrowRightIcon class="arrow"/>
+                <div class="address-info flex-column">
+                    <BitcoinIcon/>
+                    <span class="label">{{ $t('Bitcoin') }}</span>
+                    <Copyable v-for="output in outputsReceived" :key="output.address" :text="output.address">
+                        <ShortAddress :address="output.address"/>
+                    </Copyable>
+                </div>
+            </div>
+            <div v-else class="flex-row sender-recipient">
+                <div class="address-info flex-column">
+                    <BitcoinIcon/>
+                    <span class="label">{{ $t('Bitcoin') }}</span>
+                    <Copyable v-for="input in inputsSent" :key="input.address" :text="input.address">
+                        <ShortAddress :address="input.address"/>
+                    </Copyable>
+                </div>
+                <ArrowRightIcon class="arrow"/>
+                <div class="address-info flex-column">
+                    <Avatar :label="peerLabel"/>
+                    <!-- <input type="text" class="nq-input-s vanishing"
+                        v-if="peerIsContact || !peerLabel"
+                        :placeholder="$t('Add contact')"
+                        :value="peerLabel || ''"
+                        @input="setContact(peerAddress, $event.target.value)"
+                    /> -->
+                    <span class="label" :class="{'unlabelled': !peerLabel}">{{ peerLabel || $t('Unknown') }}</span>
+                    <Copyable v-for="address in peerAddresses" :key="address" :text="address">
+                        <ShortAddress :address="address"/>
+                    </Copyable>
+                </div>
+            </div>
+
+            <div class="amount-block flex-column">
+                <Amount :amount="isIncoming ? amountReceived : amountSent" :class="{
+                    isIncoming,
+                    'nq-light-blue': state === TransactionState.NEW || state === TransactionState.PENDING,
+                    'nq-green': (state === TransactionState.MINED || state === TransactionState.CONFIRMED)
+                        && isIncoming,
+                }" currency="btc" value-mask/>
+                <transition name="fade">
+                    <FiatConvertedAmount
+                        v-if="state === TransactionState.PENDING"
+                        :amount="isIncoming ? amountReceived : amountSent"
+                        currency="btc"
+                        value-mask/>
+                    <div v-else-if="fiatValue === undefined" class="fiat-amount">&nbsp;</div>
+                    <div v-else-if="fiatValue === constants.FIAT_PRICE_UNAVAILABLE" class="fiat-amount">
+                        Fiat value unavailable
+                    </div>
+                    <div v-else class="fiat-amount flex-row">
+                        <Tooltip>
+                            <template slot="trigger">
+                                <HistoricValueIcon/>
+                                <FiatAmount :amount="fiatValue" :currency="fiatCurrency" :locale="language" value-mask/>
+                            </template>
+                            {{ $t('Historic value') }}
+                        </Tooltip>
+                        <strong class="dot">&middot;</strong>
+                        <Tooltip>
+                            <FiatConvertedAmount slot="trigger"
+                                :amount="isIncoming ? amountReceived : amountSent" currency="btc" value-mask/>
+                            {{ $t('Current value') }}
+                        </Tooltip>
+                    </div>
+                </transition>
+            </div>
+
+            <!-- <button class="nq-button-s">Send more</button> -->
+            <div class="flex-spacer"></div>
+
+            <Tooltip preferredPosition="bottom right" class="info-tooltip">
+                <InfoCircleSmallIcon slot="trigger"/>
+                <span v-if="transaction.blockHeight" class="block">
+                    {{ $t('Block #{height}', { height: transaction.blockHeight }) }}
+                </span>
+                <span class="confirmations">
+                    {{ $tc('{count} Confirmation | {count} Confirmations', confirmations) }}
+                </span>
+                <!-- <span v-if="transaction.fee" class="fee"><Amount :amount="transaction.fee"/> fee</span> -->
+
+                <BlueLink
+                    :href="`https://blockstream.info${env === ENV_MAIN ? '' : '/testnet'}` +
+                        `/tx/${transaction.transactionHash}`"
+                    target="_blank"
+                >{{ $t('Block explorer') }}</BlueLink>
+            </Tooltip>
+        </PageBody>
+    </Modal>
+</template>
+
+<script lang="ts">
+import { defineComponent, computed } from '@vue/composition-api';
+import {
+    PageHeader,
+    PageBody,
+    ArrowRightIcon,
+    Copyable,
+    FiatAmount,
+    Tooltip,
+    InfoCircleSmallIcon,
+    CircleSpinner,
+    LabelInput,
+    CrossIcon,
+} from '@nimiq/vue-components';
+import Config from 'config';
+import Amount from '../Amount.vue';
+import FiatConvertedAmount from '../FiatConvertedAmount.vue';
+import Modal from './Modal.vue';
+import HistoricValueIcon from '../icons/HistoricValueIcon.vue';
+import BlueLink from '../BlueLink.vue';
+import Avatar from '../Avatar.vue';
+import BitcoinIcon from '../icons/BitcoinIcon.vue';
+import ShortAddress from '../ShortAddress.vue';
+import { useBtcTransactionsStore, TransactionState } from '../../stores/BtcTransactions';
+import { useBtcAddressStore } from '../../stores/BtcAddress';
+import { useFiatStore } from '../../stores/Fiat';
+import { useSettingsStore } from '../../stores/Settings';
+import { useBtcNetworkStore } from '../../stores/BtcNetwork';
+import { twoDigit } from '../../lib/NumberFormatting';
+import { FIAT_PRICE_UNAVAILABLE, ENV_MAIN } from '../../lib/Constants';
+
+export default defineComponent({
+    name: 'transaction-modal',
+    props: {
+        hash: {
+            type: String,
+            required: true,
+        },
+    },
+    setup(props) {
+        const constants = { FIAT_PRICE_UNAVAILABLE };
+        const transaction = computed(() => useBtcTransactionsStore().state.transactions[props.hash]);
+
+        const { activeInternalAddresses, activeExternalAddresses } = useBtcAddressStore();
+
+        const state = computed(() => transaction.value.timestamp ? TransactionState.MINED : TransactionState.PENDING);
+
+        const outputsReceived = computed(() =>
+            transaction.value.outputs.filter((output) => activeExternalAddresses.value.includes(output.address)));
+        const amountReceived = computed(() => outputsReceived.value.reduce((sum, output) => sum + output.value, 0));
+
+        const isIncoming = computed(() => outputsReceived.value.length > 0);
+
+        const inputsSent = computed(() => isIncoming
+            ? []
+            : transaction.value.inputs.filter((input) =>
+                input.address && (activeInternalAddresses.value.includes(input.address)
+                    || activeExternalAddresses.value.includes(input.address)
+                ),
+            ),
+        );
+
+        const outputsSent = computed(() => isIncoming
+            ? []
+            : transaction.value.outputs.filter((output) => !activeInternalAddresses.value.includes(output.address)),
+        );
+        const amountSent = computed(() => isIncoming
+            ? 0
+            : outputsSent.value.reduce((sum, output) => sum + output.value, 0),
+        );
+
+        // Peer
+        const peerAddresses = computed(() => isIncoming.value
+            ? transaction.value.inputs.map((input) => input.address).filter((address) => !!address) as string[]
+            : outputsSent.value.map((output) => output.address));
+        const peerLabel = ''; /* computed(() => {
+            // Search other stored addresses
+            const ownedAddressInfo = addresses$.addressInfos[peerAddress.value];
+            if (ownedAddressInfo) return ownedAddressInfo.label;
+
+            // Search contacts
+            if (getLabel.value(peerAddress.value)) return getLabel.value(peerAddress.value);
+
+            // Search global address book
+            const globalLabel = AddressBook.getLabel(peerAddress.value);
+            if (globalLabel) return globalLabel;
+
+            return false;
+        }); */
+        // const peerIsContact = computed(() => !!getLabel.value(peerAddress.value));
+
+        // Date
+        const date = computed(() => transaction.value.timestamp && new Date(transaction.value.timestamp * 1000));
+        const datum = computed(() => date.value && date.value.toLocaleDateString());
+        const time = computed(() => date.value
+            && `${twoDigit(date.value.getHours())}:${twoDigit(date.value.getMinutes())}`);
+
+        // Fiat currency
+        const { currency: fiatCurrency } = useFiatStore();
+
+        const fiatValue = computed(() => {
+            const outputsToCount = isIncoming.value ? outputsReceived.value : outputsSent.value;
+            let value = 0;
+            for (const output of outputsToCount) {
+                if (!output.fiatValue || output.fiatValue[fiatCurrency.value] === undefined) return undefined;
+                if (output.fiatValue[fiatCurrency.value] === FIAT_PRICE_UNAVAILABLE) return FIAT_PRICE_UNAVAILABLE;
+                value += output.fiatValue[fiatCurrency.value]!;
+            }
+            return value;
+        });
+
+        const { state: network$ } = useBtcNetworkStore();
+        const confirmations = computed(() =>
+            transaction.value.blockHeight ? network$.height - transaction.value.blockHeight + 1 : 0);
+
+        const { language, amountsHidden } = useSettingsStore();
+
+        return {
+            ENV_MAIN,
+            transaction,
+            constants,
+            state,
+            TransactionState,
+            datum,
+            time,
+            outputsReceived,
+            amountReceived,
+            inputsSent,
+            amountSent,
+            fiatCurrency,
+            fiatValue,
+            isIncoming,
+            language,
+            peerAddresses,
+            peerLabel,
+            confirmations,
+            // peerIsContact,
+            // setContact,
+            env: Config.environment,
+            amountsHidden,
+        };
+    },
+    components: {
+        Amount,
+        FiatConvertedAmount,
+        ArrowRightIcon,
+        Avatar,
+        BitcoinIcon,
+        PageBody,
+        PageHeader,
+        Modal,
+        Copyable,
+        ShortAddress,
+        FiatAmount,
+        Tooltip,
+        InfoCircleSmallIcon,
+        CircleSpinner,
+        CrossIcon,
+        LabelInput,
+        HistoricValueIcon,
+        BlueLink,
+    },
+});
+</script>
+
+<style lang="scss" scoped>
+.page-header {
+    /deep/ .nq-h1 {
+        margin-left: 2rem;
+        margin-right: 2rem;
+        max-width: calc(100% - 4rem);
+        white-space: nowrap;
+        overflow: hidden;
+        margin-bottom: 1rem;
+        mask: linear-gradient(90deg , white, white calc(100% - 4rem), rgba(255,255,255, 0));
+    }
+
+    span {
+        font-size: var(--body-size);
+        font-weight: 600;
+        align-items: center;
+        justify-content: center;
+
+        &.date {
+            display: block;
+        }
+
+        /deep/ .circle-spinner,
+        &.failed svg {
+            margin-right: 1rem;
+        }
+    }
+
+    &.inline-header {
+        display: flex;
+        flex-direction: column;
+
+        /deep/ .nq-h1 {
+            align-self: center;
+        }
+    }
+}
+
+.page-body {
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 3rem;
+
+    &.expired,
+    &.invalidated {
+        .identicon {
+            filter: saturate(0);
+            opacity: 0.5;
+        }
+
+        .label {
+            opacity: 0.5;
+        }
+
+        .address-display {
+            opacity: 0.3;
+        }
+
+        .amount-block {
+            opacity: 0.4;
+        }
+    }
+}
+
+.opacity-60 {
+    opacity: 0.6;
+}
+
+.sender-recipient {
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 1rem;
+
+    .arrow {
+        font-size: 3rem;
+        margin-top: 2.5rem;
+        opacity: 0.4;
+        flex-shrink: 0;
+    }
+}
+
+.address-info {
+    align-items: center;
+    width: 19rem;
+}
+
+.avatar,
+.address-info > svg {
+    position: relative;
+    width: 8rem;
+    height: 8rem;
+
+    // svg {
+    //     width: 100%;
+    //     height: 100%;
+    // }
+}
+
+.address-info > svg {
+    color: #F7931A; // Bitcoin orange
+}
+
+.label /* ,
+.nq-input-s */ {
+    font-size: var(--body-size);
+    font-weight: 600;
+    text-align: center;
+}
+
+.label {
+    margin: 2rem 0 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 100%;
+    mask: linear-gradient(90deg , white, white calc(100% - 3rem), rgba(255,255,255, 0));
+
+    &.unlabelled {
+        font-style: italic;
+    }
+}
+
+// .nq-input-s {
+//     margin: 1.25rem 0 0.375rem;
+//     max-width: 100%;
+// }
+
+// .nq-input-s:not(:focus):not(:hover) {
+//     mask: linear-gradient(90deg , white, white calc(100% - 4rem), rgba(255,255,255, 0) calc(100% - 1rem));
+// }
+
+.copyable {
+    padding: 0.5rem 1rem;
+
+    &:hover .short-address,
+    &:focus .short-address,
+    &.copied .short-address {
+        opacity: 1;
+        font-weight: 500;
+    }
+}
+
+.short-address {
+    font-size: var(--body-size);
+    transition: opacity .3s var(--nimiq-ease);
+}
+
+.amount-block {
+    align-items: center;
+
+    .amount {
+        --size: 5rem;
+        font-size: var(--size);
+        line-height: 1;
+        margin-bottom: 0.5rem;
+
+        /deep/ .currency {
+            font-size: 0.5em;
+            font-weight: bold;
+            margin-right: -1.9em;
+        }
+
+        &:not(.isIncoming)::before {
+            content: '-';
+            margin-right: -0.1em;
+            margin-left: -0.4em;
+        }
+
+        &.isIncoming::before {
+            content: '+';
+            margin-right: -0.1em;
+            margin-left: -0.6em;
+        }
+
+        @media (max-width: 700px) { // Full Mobile Breakpoint
+            font-size: 4.75rem;
+        }
+    }
+
+    > .fiat-amount {
+        --size: var(--small-size);
+        font-size: var(--size);
+        font-weight: 600;
+        color: var(--text-50);
+        align-items: center;
+
+        svg {
+            opacity: 0.8;
+            margin-right: 0.5rem;
+        }
+
+        .dot {
+            opacity: 0.6;
+            margin: 0 1rem;
+        }
+
+        .tooltip {
+            /deep/ .trigger {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+
+                transition: color 0.2s var(--nimiq-ease);
+
+                &:hover,
+                &:focus {
+                    color: var(--text-60);
+                }
+
+                &::after {
+                    top: -1.5rem;
+                    background: #211B43;
+                }
+            }
+
+            /deep/ .tooltip-box {
+                white-space: nowrap;
+                line-height: 1;
+                padding: 1rem;
+                transform: translateY(-1.5rem);
+            }
+        }
+    }
+}
+
+.info-tooltip {
+    position: absolute;
+    left: 2rem;
+    top: 2rem;
+
+    /deep/ .trigger {
+        color: rgba(31, 35, 72, 0.25);
+
+        transition: color 0.3s var(--nimiq-ease);
+
+        &::before {
+            content: '';
+            display: block;
+            position: absolute;
+            left: -1.5rem;
+            top: -1.5rem;
+            right: -1.5rem;
+            bottom: -1.5rem;
+            border-radius: 50%;
+        }
+
+        &:hover,
+        &:focus {
+            color: rgba(31, 35, 72, 0.6);
+        }
+    }
+
+    /deep/ .tooltip-box {
+        font-size: var(--small-size);
+        white-space: nowrap;
+        line-height: 1.3;
+        font-weight: 600;
+        transform: translate(-1rem, 2rem);
+    }
+
+    .confirmations {
+        display: block;
+        font-size: var(--small-label-size);
+        opacity: 0.6;
+    }
+
+    // .fee {
+    //     display: inline-block;
+    //     margin-top: 1.25rem;
+    // }
+
+    .blue-link {
+        color: var(--nimiq-light-blue-on-dark);
+        margin-top: 1.25rem;
+    }
+}
+
+@media (max-width: 700px) { // Full mobile breakpoint
+    .page-header {
+        /deep/ .nq-h1 {
+            mask: linear-gradient(90deg , white, white calc(100% - 3rem), rgba(255,255,255, 0));
+        }
+
+        &.inline-header /deep/ .nq-h1 {
+            align-self: unset;
+        }
+
+        &:not(.inline-header) {
+            /deep/ .nq-h1 {
+                white-space: normal;
+            }
+
+            label {
+                white-space: nowrap;
+            }
+        }
+    }
+
+    .address-info {
+        flex-shrink: 0;
+    }
+
+    .tooltip {
+        /deep/ .tooltip-box {
+            transform: translate(1rem, 2rem);
+        }
+    }
+}
+
+@media (max-width: 450px) { // Nimiq Style breakpoint for smaller .nq-card-header padding
+    .page-header {
+        /deep/ .nq-h1 {
+            margin-left: 3rem;
+            margin-right: 3rem;
+            // max-width: calc(100% - 6rem);
+        }
+    }
+}
+
+@media (max-width: 400px) {
+    .sender-recipient {
+        padding: 0;
+    }
+}
+
+@media (max-width: 374px) {
+    .page-body {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+</style>
