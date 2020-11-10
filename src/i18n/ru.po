@@ -164,7 +164,7 @@ msgstr ""
 "Перевод на русский язык осуществлён в ознакомительных целях. В случае "
 "разночтений обращайтесь к оригинальному английскому тексту."
 
-#: src/components/modals/BtcReceiveModal.vue:33
+#: src/components/modals/BtcReceiveModal.vue:35
 #: src/components/modals/BtcSendModal.vue:36
 msgid ""
 "Although reusing addresses won’t result in a loss of funds, it is highly "
@@ -193,13 +193,9 @@ msgstr ""
 "Обмен проводится двумя \n"
 "транзакциями BTC."
 
-#: src/components/swap/SwapModal.vue:200
-msgid "Awaiting incoming HTLC..."
-msgstr "Ожидаем входящий HTLC..."
-
-#: src/components/swap/SwapModal.vue:249
-msgid "Awaiting publishing of secret..."
-msgstr "Ожидаем публикацию..."
+#: src/components/swap/SwapAnimation.vue:104
+msgid "Awaiting swap secret"
+msgstr ""
 
 #: src/components/layouts/Network.vue:14
 msgid "Back to addresses"
@@ -216,7 +212,7 @@ msgstr "Резервная копия"
 #: src/components/LegacyAccountNotice.vue:21
 #: src/components/modals/BtcTransactionModal.vue:113
 #: src/components/modals/BtcTransactionModal.vue:97
-#: src/components/modals/TransactionModal.vue:436
+#: src/components/modals/TransactionModal.vue:435
 #: src/components/TransactionListItem.vue:175
 msgid "Bitcoin"
 msgstr "Bitcoin"
@@ -240,7 +236,9 @@ msgid "Block #{height}"
 msgstr "Блок #{height} "
 
 #: src/components/modals/BtcTransactionModal.vue:228
-#: src/components/modals/TransactionModal.vue:250
+#: src/components/modals/TransactionModal.vue:248
+#: src/components/swap/SwapAnimation.vue:47
+#: src/components/swap/SwapAnimation.vue:89
 msgid "Block explorer"
 msgstr "Обозреватель блоков"
 
@@ -286,7 +284,7 @@ msgstr "Увеличьте размер комиссии, чтобы ускор�
 msgid "Cannot import contacts, wrong file format."
 msgstr "Не удалось импортировать список контактов, некорректный формат файла!"
 
-#: src/components/modals/TransactionModal.vue:442
+#: src/components/modals/TransactionModal.vue:441
 #: src/components/TransactionList.vue:61
 #: src/components/TransactionListItem.vue:181
 msgid "Cashlink"
@@ -313,7 +311,7 @@ msgid "Choose a Recipient"
 msgstr "Указать Получателя"
 
 #: src/components/modals/SendModal.vue:155
-#: src/components/swap/SwapModal.vue:294
+#: src/components/swap/SwapModal.vue:203
 msgid "Choose an Address"
 msgstr "Выбрать Адрес"
 
@@ -338,7 +336,7 @@ msgstr "В скором времени"
 msgid "Coming soon"
 msgstr "В скором времени"
 
-#: src/components/swap/SwapModal.vue:153
+#: src/components/swap/SwapModal.vue:151
 msgid "Confirm"
 msgstr "Подтвердить"
 
@@ -396,7 +394,7 @@ msgstr ""
 "Создайте новый аккаунт и переведите туда свои средства. Новые функции и "
 "возможности ждут вас!"
 
-#: src/components/modals/BtcReceiveModal.vue:39
+#: src/components/modals/BtcReceiveModal.vue:43
 msgid "Create a new single-use address."
 msgstr "Создать новый одноразовый адрес."
 
@@ -404,32 +402,32 @@ msgstr "Создать новый одноразовый адрес."
 msgid "Create backup"
 msgstr "Создать резервную копию"
 
-#: src/components/modals/BtcReceiveModal.vue:75
+#: src/components/modals/BtcReceiveModal.vue:81
 #: src/components/modals/ReceiveModal.vue:28
 msgid "Create payment link"
 msgstr "Создать платёжную ссылку"
 
-#: src/components/modals/BtcReceiveModal.vue:221
+#: src/components/modals/BtcReceiveModal.vue:227
 msgid "Created {count} day ago | Created {count} days ago"
 msgstr "Создан {count} день назад | Создан {count} дней назад"
 
-#: src/components/modals/BtcReceiveModal.vue:215
+#: src/components/modals/BtcReceiveModal.vue:221
 msgid "Created {count} hour ago | Created {count} hours ago"
 msgstr "Создан {count} час назад | Создан {count} часов назад"
 
-#: src/components/modals/BtcReceiveModal.vue:209
+#: src/components/modals/BtcReceiveModal.vue:215
 msgid "Created {count} minute ago | Created {count} minutes ago"
 msgstr "Создан {count} минуту назад | Создан {count} минут назад"
 
-#: src/components/modals/BtcReceiveModal.vue:203
+#: src/components/modals/BtcReceiveModal.vue:209
 msgid "Created {count} second ago | Created {count} seconds ago"
 msgstr "Создан {count} секунду назад | Создан {count} секунд назад"
 
-#: src/components/modals/BtcReceiveModal.vue:200
+#: src/components/modals/BtcReceiveModal.vue:206
 msgid "Created just now"
 msgstr "Создан только что"
 
-#: src/components/modals/BtcReceiveModal.vue:227
+#: src/components/modals/BtcReceiveModal.vue:233
 msgid "Created some time ago"
 msgstr "Создан недавно"
 
@@ -437,7 +435,7 @@ msgstr "Создан недавно"
 msgid "Credit Card accepted"
 msgstr "Принимаются кредитные карты"
 
-#: src/components/swap/SwapModal.vue:32 src/components/swap/SwapModal.vue:50
+#: src/components/swap/SwapModal.vue:33 src/components/swap/SwapModal.vue:51
 msgid "Daily Limit"
 msgstr "Дневной лимит"
 
@@ -450,18 +448,17 @@ msgstr "Разработчик"
 msgid "Disclaimer"
 msgstr "Предупреждние"
 
-#: src/components/swap/SwapModal.vue:172
 #: src/components/swap/SwapNotification.vue:27
 msgid "Don't close your Wallet"
 msgstr "Не закрывайте Ваш кошелек"
 
-#: src/components/modals/BtcReceiveModal.vue:90
+#: src/components/modals/BtcReceiveModal.vue:96
 msgid "Don’t reuse addresses and create a new one for every transaction."
 msgstr ""
 "Для каждой транзакции создавайте новый адрес. Не используйте одинаковые "
 "адреса для своих транзакций."
 
-#: src/components/ContactBook.vue:49 src/components/swap/SwapModal.vue:286
+#: src/components/ContactBook.vue:49
 msgid "Done"
 msgstr "Готово"
 
@@ -479,17 +476,17 @@ msgstr "Скачайте свой Файл Авторизации"
 msgid "Duration and fees are estimates."
 msgstr "Скорость и комиссия могут меняться"
 
-#: src/components/swap/SwapModal.vue:60
+#: src/components/swap/SwapModal.vue:61
 msgid "During early access, these limits apply."
 msgstr ""
 "Данные лимиты в силе на \n"
 "этапе раннего доступа."
 
-#: src/components/swap/SwapModal.vue:26
+#: src/components/swap/SwapModal.vue:27
 msgid "Early Access"
 msgstr "Ранний доступ"
 
-#: src/components/swap/SwapModal.vue:28
+#: src/components/swap/SwapModal.vue:29
 msgid ""
 "Early Access means that there are limits in place for swaps. They will be "
 "increased gradually."
@@ -592,6 +589,11 @@ msgstr "Значение в фиатной валюте не доступно"
 msgid "File contains no contacts."
 msgstr "Файл не содержит контакты."
 
+#: src/components/swap/SwapAnimation.vue:105
+#: src/components/swap/SwapAnimation.vue:106
+msgid "Finalizing swap"
+msgstr ""
+
 #: src/components/modals/TradeModal.vue:49
 msgid "For beginners"
 msgstr "Для начинающих"
@@ -652,17 +654,17 @@ msgstr ""
 msgid "Historic value"
 msgstr "Историческая стоимость"
 
-#: src/components/modals/TransactionModal.vue:396
+#: src/components/modals/TransactionModal.vue:395
 #: src/components/TransactionListItem.vue:138
 msgid "HTLC Creation"
 msgstr "Создание HTLC"
 
-#: src/components/modals/TransactionModal.vue:399
+#: src/components/modals/TransactionModal.vue:398
 #: src/components/TransactionListItem.vue:141
 msgid "HTLC Refund"
 msgstr "Возврат HTLC"
 
-#: src/components/modals/TransactionModal.vue:402
+#: src/components/modals/TransactionModal.vue:401
 #: src/components/TransactionListItem.vue:144
 msgid "HTLC Settlement"
 msgstr "Взаиморасчет HTLC"
@@ -696,10 +698,6 @@ msgstr "Улучшенная Доступность"
 msgid "In cooperation with"
 msgstr "В сотрудничестве с"
 
-#: src/components/swap/SwapModal.vue:202
-msgid "Incoming HTLC verified!"
-msgstr "Входящий HTLC верифицирован!"
-
 #: src/components/modals/BtcSendModal.vue:108
 msgid ""
 "Increase the speed of your transaction by paying a higher network fee. The "
@@ -726,10 +724,6 @@ msgstr "Пригласи друга, отправив ему"
 msgid "It is fast, safe and makes you truly independent."
 msgstr "Это быстро, безопасно и делает вас по-настоящему независимым. "
 
-#: src/components/swap/SwapModal.vue:175
-msgid "It's safe to close your wallet now"
-msgstr "Теперь можно закрыть кошелек"
-
 #: src/components/swap/SwapNotification.vue:30
 msgid "It's safe to close your Wallet now"
 msgstr "Теперь можно закрыть кошелек"
@@ -755,9 +749,18 @@ msgstr "Давайте приступим! Создайте свой аккау�
 msgid "Light Node"
 msgstr "Light Node"
 
+#: src/components/modals/BtcReceiveModal.vue:46
+msgid "Limit of copied addresses reached."
+msgstr ""
+
 #: src/components/layouts/Settings.vue:54
 msgid "Load file"
 msgstr "Загрузить файл"
+
+#: src/components/swap/SwapAnimation.vue:102
+#: src/components/swap/SwapAnimation.vue:99
+msgid "Locking up {asset}"
+msgstr ""
 
 #: src/components/modals/MigrationWelcomeModal.vue:14
 msgid ""
@@ -773,11 +776,11 @@ msgstr "Выйти"
 msgid "lost"
 msgstr "потерян"
 
-#: src/components/swap/SwapModal.vue:43
+#: src/components/swap/SwapModal.vue:44
 msgid "Max."
 msgstr "Макс."
 
-#: src/components/swap/SwapModal.vue:37 src/components/swap/SwapModal.vue:55
+#: src/components/swap/SwapModal.vue:38 src/components/swap/SwapModal.vue:56
 msgid "Monthly Limit"
 msgstr "Месячный лимит"
 
@@ -886,10 +889,6 @@ msgstr "И еще"
 msgid "or visit an exchange and get more."
 msgstr "или посетите биржу и приобретите больше."
 
-#: src/components/swap/SwapModal.vue:227
-msgid "Outgoing HTLC created!"
-msgstr "Исходящий HTLC создан!"
-
 #: src/components/BtcTransactionListItem.vue:37
 #: src/components/TransactionListItem.vue:36
 msgid "pending"
@@ -904,7 +903,7 @@ msgstr "Cashlink в обработке"
 msgid "Pending..."
 msgstr "Обрабатывается..."
 
-#: src/components/swap/SwapModal.vue:168
+#: src/components/swap/SwapAnimation.vue:9
 msgid "Performing Swap"
 msgstr "Обмен выполняется"
 
@@ -931,7 +930,7 @@ msgstr ""
 "ключами для доступа к адресам своего аккаунта. Для более быстрого и удобного"
 " доступа к блокчейну, Nimiq использует ваш браузер."
 
-#: src/components/swap/SwapModal.vue:159
+#: src/components/swap/SwapModal.vue:157
 msgid "Powered by Fastspot. Proceed to agree with its {ToS-link}."
 msgstr ""
 "Обеспечивается Fastspot. Подтвердить согласие \n"
@@ -963,20 +962,16 @@ msgstr "Получить немного NIM и начать пользовать
 msgid "received at {dateAndTime}"
 msgstr "получено {dateAndTime} "
 
-#: src/components/modals/BtcReceiveModal.vue:48
+#: src/components/modals/BtcReceiveModal.vue:54
 msgid ""
 "Recent addresses will be listed here, until they receive a transaction."
 msgstr ""
 "Здесь вы увидите ваши недавние адреса. Они будут видны здесь, пока не "
 "получат транзакцию."
 
-#: src/components/modals/BtcReceiveModal.vue:51
+#: src/components/modals/BtcReceiveModal.vue:57
 msgid "Recently copied"
 msgstr "Недавно скопировано"
-
-#: src/components/swap/SwapModal.vue:269
-msgid "Redeeming incoming HTLC..."
-msgstr "Извлечь входящий HTLC...."
 
 #: src/components/layouts/Settings.vue:138
 msgid "Reference currency"
@@ -1006,10 +1001,6 @@ msgstr "Сбросить настройки кошелька и перезагр
 msgid "Retry"
 msgstr "Повторить"
 
-#: src/components/swap/SwapModal.vue:229 src/components/swap/SwapModal.vue:273
-msgid "Retrying..."
-msgstr ""
-
 #: src/components/AccountMenu.vue:34
 msgid "Save Login File"
 msgstr "Сохранить логин-файл"
@@ -1018,7 +1009,7 @@ msgstr "Сохранить логин-файл"
 msgid "Save now"
 msgstr "Сохранить"
 
-#: src/components/modals/BtcReceiveModal.vue:111
+#: src/components/modals/BtcReceiveModal.vue:117
 #: src/components/modals/ReceiveModal.vue:39
 msgid ""
 "Scan the code to send\n"
@@ -1076,10 +1067,6 @@ msgstr "Отправить транзакцию"
 msgid "Send, receive and hold BTC in your wallet."
 msgstr "Получать, отправлять и хранить BTC в вашем кошельке."
 
-#: src/components/swap/SwapModal.vue:225
-msgid "Sending outgoing HTLC..."
-msgstr "Отправка исходящего HTLC..."
-
 #: src/components/modals/BtcSendModal.vue:464
 #: src/components/modals/SendModal.vue:491
 msgid "Sending Transaction"
@@ -1115,6 +1102,10 @@ msgstr "Укажите сумму"
 msgid "Set fee"
 msgstr "Укажите размер комиссии"
 
+#: src/components/swap/SwapAnimation.vue:97
+msgid "Setting up swap"
+msgstr ""
+
 #: src/components/layouts/Sidebar.vue:52
 msgid "Settings"
 msgstr "Настройки"
@@ -1123,7 +1114,7 @@ msgstr "Настройки"
 msgid "Share a single-use address with the sender."
 msgstr "Поделиться одноразовым адресом с отправителем."
 
-#: src/components/modals/BtcReceiveModal.vue:119
+#: src/components/modals/BtcReceiveModal.vue:125
 #: src/components/modals/ReceiveModal.vue:46
 msgid ""
 "Share the link or QR code with the sender.\n"
@@ -1136,7 +1127,7 @@ msgstr ""
 msgid "Share your address with the sender."
 msgstr "Поделиться своим адресом с отправителем. "
 
-#: src/components/modals/BtcReceiveModal.vue:117
+#: src/components/modals/BtcReceiveModal.vue:123
 #: src/components/modals/ReceiveModal.vue:44
 msgid "Share your Payment Link"
 msgstr "Поделиться ссылкой на свой платеж"
@@ -1153,10 +1144,6 @@ msgstr "Показывать десятичные знаки"
 #: src/components/modals/TransactionModal.vue:165
 msgid "Show Link"
 msgstr "Показать ссылку"
-
-#: src/components/swap/SwapModal.vue:187
-msgid "Signing swap..."
-msgstr "Подписание обмена..."
 
 #: src/components/layouts/AddressOverview.vue:123
 msgid "Signup"
@@ -1197,14 +1184,6 @@ msgstr "Вначале для счетов банков ЕС."
 msgid "Store, send and receive NIM."
 msgstr "Храните, отправляйте и получайте NIM."
 
-#: src/components/swap/SwapModal.vue:169
-msgid "Swap Complete"
-msgstr "Обмен завершен"
-
-#: src/components/swap/SwapModal.vue:271
-msgid "Swap complete!"
-msgstr "Обмен завершен"
-
 #: src/components/swap/SwapFeesTooltip.vue:17
 msgid "Swap fee"
 msgstr "Комиссия"
@@ -1214,18 +1193,11 @@ msgstr "Комиссия"
 msgid "Swap from {address}"
 msgstr "Обменять с {address}"
 
-#: src/components/swap/SwapModal.vue:7
+#: src/components/swap/SwapModal.vue:8
 msgid "Swap NIM and BTC"
 msgstr "Обменять NIM и BTC"
 
-#: src/components/swap/SwapModal.vue:251
-msgid "Swap secret published!"
-msgstr "Обмен опубликован!"
-
-#: src/components/swap/SwapModal.vue:189
-msgid "Swap signed!"
-msgstr "Обмен подписан!"
-
+#: src/components/swap/SwapAnimation.vue:5
 #: src/components/swap/SwapNotification.vue:20
 msgid "Swap successful!"
 msgstr "Обмен успешен!"
@@ -1243,7 +1215,7 @@ msgstr "синхронизируется"
 msgid "Tell us here"
 msgstr "Сообщите нам здесь"
 
-#: src/components/swap/SwapModal.vue:160
+#: src/components/swap/SwapModal.vue:158
 msgid "terms of service"
 msgstr "Правила пользования услугой"
 
@@ -1271,7 +1243,7 @@ msgstr ""
 msgid "The Nimiq wallet is more than a web-wallet, it is a network node."
 msgstr "Кошелек Nimiq это не просто веб-кошелек, это узел сети, Network node."
 
-#: src/components/swap/SwapModal.vue:19
+#: src/components/swap/SwapModal.vue:20
 msgid "The rate might change depending on the swap volume."
 msgstr ""
 "Ставка комиссии может меняться \n"
@@ -1306,7 +1278,7 @@ msgstr ""
 msgid "There's a problem"
 msgstr ""
 
-#: src/components/swap/SwapModal.vue:61
+#: src/components/swap/SwapModal.vue:62
 msgid "They will be increased gradually."
 msgstr "Они будут постепенно повышены."
 
@@ -1337,7 +1309,7 @@ msgstr "Это неправильный адрес"
 msgid "This month"
 msgstr "В этом месяце"
 
-#: src/components/swap/SwapModal.vue:17
+#: src/components/swap/SwapModal.vue:18
 msgid "This rate includes the swap fee."
 msgstr ""
 "Эта ставка включает в себя \n"
@@ -1346,6 +1318,10 @@ msgstr ""
 #: src/components/TestnetFaucet.vue:128
 msgid "This service is currently not available in your region."
 msgstr "Данный сервис не доступен в Вашем регионе."
+
+#: src/components/swap/SwapAnimation.vue:10
+msgid "This swap is as decentralized as the blockchain itself."
+msgstr ""
 
 #: src/components/modals/TradeModal.vue:36
 #: src/components/modals/TradeModal.vue:56
@@ -1384,7 +1360,7 @@ msgstr "Перевести средства"
 msgid "Tweet your map!"
 msgstr "Твитни свою точку на карте!"
 
-#: src/components/modals/TransactionModal.vue:443
+#: src/components/modals/TransactionModal.vue:442
 #: src/components/TransactionListItem.vue:182
 msgid "Unclaimed Cashlink"
 msgstr "Невостребованные Cashlink"
@@ -1405,7 +1381,7 @@ msgid "Use {NIM}, the super performant and browser- based payment coin."
 msgstr ""
 "Используйте {NIM}, супер-производительную и браузерную монету для платежей."
 
-#: src/components/modals/BtcReceiveModal.vue:31
+#: src/components/modals/BtcReceiveModal.vue:33
 #: src/components/modals/BtcSendModal.vue:33
 msgid "Use a new Bitcoin address for every transaction to improve privacy."
 msgstr ""
@@ -1415,7 +1391,7 @@ msgstr ""
 msgid "Use it to access your account from any device."
 msgstr "Используйте файл для доступа к Вашему аккаунту с любого устройства."
 
-#: src/components/modals/BtcReceiveModal.vue:95
+#: src/components/modals/BtcReceiveModal.vue:101
 msgid ""
 "Use labels instead of contacts to easily identify transactions in your "
 "history."
@@ -1423,7 +1399,7 @@ msgstr ""
 "Чтобы легко найти нужную транзакцию в истории, используйте ярлыки вместо "
 "имен контактов."
 
-#: src/components/swap/SwapModal.vue:10
+#: src/components/swap/SwapModal.vue:11
 msgid "Use the slider or edit values to set up a swap."
 msgstr "Используйте ползунок или укажите значение суммы обмена."
 
@@ -1439,7 +1415,7 @@ msgstr ""
 msgid "What else?"
 msgstr "Что-то еще?"
 
-#: src/components/modals/BtcReceiveModal.vue:85
+#: src/components/modals/BtcReceiveModal.vue:91
 msgid ""
 "With Bitcoin, a new address is used for every transaction to improve "
 "privacy.Reuse of addresses does not result in a loss of funds."
