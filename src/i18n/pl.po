@@ -205,7 +205,7 @@ msgstr "Aplikacja na system Android oraz iOS"
 msgid "Atomic swaps require two BTC transactions."
 msgstr "Wymiany niepodzielne wymagają dwóch transakcji BTC."
 
-#: src/components/swap/SwapAnimation.vue:110
+#: src/components/swap/SwapAnimation.vue:112
 msgid "Awaiting swap secret"
 msgstr "Oczekiwanie na sekret wymiany"
 
@@ -335,7 +335,7 @@ msgid "Choose a Recipient"
 msgstr "Wybierz odbiorcę"
 
 #: src/components/modals/SendModal.vue:157
-#: src/components/swap/SwapModal.vue:179
+#: src/components/swap/SwapModal.vue:180
 msgid "Choose an Address"
 msgstr "Wybierz adres"
 
@@ -471,7 +471,7 @@ msgstr "Deweloper"
 msgid "Disclaimer"
 msgstr "Wyłączenie odpowiedzialności"
 
-#: src/components/swap/SwapAnimation.vue:115
+#: src/components/swap/SwapAnimation.vue:117
 msgid "Don't close your wallet until the swap is complete!"
 msgstr "Nie zamykaj portfela do momentu zakończenia wymiany!"
 
@@ -551,7 +551,7 @@ msgstr "Wpisz adres"
 msgid "Enter recipient address..."
 msgstr "Wpisz adres odbiorcy…"
 
-#: src/components/swap/SwapAnimation.vue:120
+#: src/components/swap/SwapAnimation.vue:122
 msgid "Error:"
 msgstr "Błąd:"
 
@@ -621,8 +621,8 @@ msgstr "Wartość w walucie fiducjarnej niedostępna"
 msgid "File contains no contacts."
 msgstr "Plik nie zawiera kontaktów."
 
-#: src/components/swap/SwapAnimation.vue:111
-#: src/components/swap/SwapAnimation.vue:112
+#: src/components/swap/SwapAnimation.vue:113
+#: src/components/swap/SwapAnimation.vue:114
 msgid "Finalizing swap"
 msgstr "Finalizowanie wymiany"
 
@@ -768,7 +768,7 @@ msgstr "Dowiedz się więcej"
 msgid "Learn more here"
 msgstr "Dowiedz się więcej tutaj"
 
-#: src/components/swap/SwapModal.vue:275
+#: src/components/swap/SwapModal.vue:272
 msgid "Ledger accounts do not support Swaps yet, check back soon!"
 msgstr ""
 "Konta powiązane z portfelem Ledger nie obsługują jeszcze funkcji wymiany. "
@@ -798,8 +798,8 @@ msgstr "Wczytaj plik"
 msgid "loading..."
 msgstr "wczytywanie…"
 
-#: src/components/swap/SwapAnimation.vue:105
-#: src/components/swap/SwapAnimation.vue:108
+#: src/components/swap/SwapAnimation.vue:107
+#: src/components/swap/SwapAnimation.vue:110
 msgid "Locking up {asset}"
 msgstr "Zamrażanie {asset}"
 
@@ -823,7 +823,7 @@ msgstr "utracony"
 msgid "Max."
 msgstr "Maks."
 
-#: src/components/swap/SwapModal.vue:639 src/components/swap/SwapModal.vue:652
+#: src/components/swap/SwapModal.vue:636 src/components/swap/SwapModal.vue:649
 msgid "Minimum swap amount is {amount}"
 msgstr "Minimalna kwota wymiany to {amount}"
 
@@ -1048,7 +1048,7 @@ msgstr ""
 msgid "Retry"
 msgstr "Ponów"
 
-#: src/components/swap/SwapAnimation.vue:122
+#: src/components/swap/SwapAnimation.vue:124
 msgid "Retrying..."
 msgstr "Ponawianie…"
 
@@ -1152,7 +1152,7 @@ msgstr "Wpisz kwotę"
 msgid "Set fee"
 msgstr "Ustaw opłatę"
 
-#: src/components/swap/SwapAnimation.vue:103
+#: src/components/swap/SwapAnimation.vue:105
 msgid "Setting up swap"
 msgstr "Przygotowywanie wymiany"
 
@@ -1268,7 +1268,7 @@ msgstr "Zrób to tutaj"
 msgid "Testnet"
 msgstr "Sieć testowa"
 
-#: src/components/swap/SwapModal.vue:663
+#: src/components/swap/SwapModal.vue:660
 msgid "The fees (currently {amount}) determine the minimum amount."
 msgstr "Minimalna kwota zależy od wysokości opłat (obecnie {amount})."
 
