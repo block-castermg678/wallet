@@ -1,5 +1,5 @@
 <template>
-    <Modal class="btc-activation-modal"
+    <Modal class="buy-crypto-modal"
         :class="{'wider-overlay': !!swap}"
         :showOverlay="page === Pages.BANK_CHECK || addressListOpened || !!swap"
         :emitClose="true" @close="onClose" @close-overlay="onClose"
