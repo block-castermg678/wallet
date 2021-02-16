@@ -50,7 +50,7 @@ msgstr "{perc}% de la valeur du swap."
 msgid "{value} remaining"
 msgstr "{value} restant"
 
-#: src/components/BankCheckInput.vue:84
+#: src/components/BankCheckInput.vue:82
 msgid "+ {count} more | + {count} more"
 msgstr "+ {count} de plus | + {count} de plus"
 
@@ -186,7 +186,7 @@ msgstr "Avancé"
 msgid "all"
 msgstr "Toutes"
 
-#: src/components/BankCheckInput.vue:184
+#: src/components/BankCheckInput.vue:182
 msgid "All countries"
 msgstr "Tous les pays"
 
@@ -531,7 +531,7 @@ msgstr "Connexion perdue"
 msgid "Consensus"
 msgstr "Consensus"
 
-#: src/components/BankCheckInput.vue:79
+#: src/components/BankCheckInput.vue:77
 msgid "Contact your bank to find out if your account is eligible."
 msgstr "Contactez votre banque pour savoir si votre compte est éligible."
 
@@ -1014,7 +1014,7 @@ msgstr "perdu"
 msgid "Max."
 msgstr "Max."
 
-#: src/components/BankCheckInput.vue:38
+#: src/components/BankCheckInput.vue:36
 msgid "More locations will be supported soon."
 msgstr "Plus de zones géographiques seront supportées prochainement..."
 
@@ -1095,7 +1095,7 @@ msgstr "Aucune transaction trouvée"
 msgid "None"
 msgstr "Aucun"
 
-#: src/components/BankCheckInput.vue:78
+#: src/components/BankCheckInput.vue:76
 msgid "Not all accounts provided by this bank support instant transactions."
 msgstr ""
 "Tous les comptes fournis par cette banque ne supportent pas forcément les "
@@ -1307,7 +1307,7 @@ msgstr ""
 "Scannez le code pour envoyer\n"
 "de l'argent à cette adresse."
 
-#: src/components/BankCheckInput.vue:23 src/components/SearchBar.vue:18
+#: src/components/BankCheckInput.vue:22 src/components/SearchBar.vue:18
 msgid "Search"
 msgstr "Rechercher"
 
@@ -1621,7 +1621,7 @@ msgstr "Ceci est un ancien type de compte."
 msgid "This is a single-use address"
 msgstr "Ceci est une adresse à usage unique"
 
-#: src/components/BtcAddressInput.vue:12
+#: src/components/BtcAddressInput.vue:15
 msgid "This is not a valid address"
 msgstr "Ceci n'est pas une adresse valide"
 
@@ -1860,7 +1860,7 @@ msgstr ""
 msgid "Your bank is not eligible?"
 msgstr "Votre banque n'est pas éligible ?"
 
-#: src/components/BankCheckInput.vue:88
+#: src/components/BankCheckInput.vue:86
 msgid ""
 "Your bank needs to support SEPA Instant out transactions. Some banks don’t "
 "support it yet, but are likely to do so in the future."
