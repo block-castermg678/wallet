@@ -1,17 +1,11 @@
 <template>
-    <Modal class="btc-activation-modal"
+    <Modal class="buy-crypto-modal"
         :class="{'wider-overlay': !!swap}"
         :showOverlay="page === Pages.BANK_CHECK || addressListOpened || !!swap"
         :emitClose="true" @close="onClose" @close-overlay="onClose"
     >
         <transition duration="650">
             <PageBody class="flex-column welcome" v-if="page === Pages.WELCOME">
-                <!-- eslint-disable max-len -->
-                <svg class="welcome-euro-logo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 82 83" stroke="#21BCA5" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
-                    <path d="M50 60c-12.116 0-22-2.813-22-18 0-15.188 9.884-19 22-19M23 47h19M23 38h22" />
-                    <path d="M79 41.5a38.94 38.94 0 01-2.893 14.733 38.538 38.538 0 01-8.237 12.49 37.972 37.972 0 01-12.328 8.346A37.572 37.572 0 0141 80c-4.99 0-9.932-.996-14.542-2.93a37.972 37.972 0 01-12.328-8.346 38.538 38.538 0 01-8.237-12.49A38.94 38.94 0 013 41.5a38.94 38.94 0 012.893-14.733 38.537 38.537 0 018.237-12.49A37.972 37.972 0 0126.458 5.93 37.572 37.572 0 0141 3c4.99 0 9.932.996 14.542 2.93 4.61 1.935 8.8 4.771 12.328 8.346a38.538 38.538 0 018.237 12.49A38.94 38.94 0 0179 41.5h0z" />
-                </svg>
-                <!-- eslint-enable max-len -->
                 <div class="welcome-text">
                     <span class="beta-access">
                         {{ $t('Beta') }}
@@ -19,7 +13,7 @@
                     <h1 class="nq-h1">{{ $t('Buy Crypto with Fiat') }}</h1>
 
                     <p class="nq-text">
-                        {{ $t('Welcome to the first fiat-to-crypto atomic swap.\n'
+                        {{ $t('Welcome to the first fiat-to-crypto atomic swap. '
                             + 'It’s simple, fast and decentralized.') }}
                     </p>
                 </div>
@@ -36,7 +30,7 @@
             </PageBody>
 
             <div v-if="page === Pages.SETUP_BUY" class="setup-buy flex-column">
-                <PageHeader :backArrow="userBank ? false : true" @back="goBack">
+                <PageHeader :backArrow="banks.sepa ? false : true" @back="goBack">
                     {{ $t('Buy Crypto') }}
                     <div slot="more" class="pills flex-row">
                         <Tooltip :styles="{width: '25.5rem'}" preferredPosition="bottom right" :container="this">
@@ -113,41 +107,22 @@
                 </PageHeader>
                 <PageBody class="flex-column">
                     <section class="identicon-section flex-row">
-                        <button class="reset bank-infos flex-column" @click="page = Pages.BANK_CHECK">
-                            <BankIcon/>
-                            <label>{{ userBank ? userBank.name : '' }}</label>
-                        </button>
+                        <BankIconButton
+                            :bankName="banks.sepa ? banks.sepa.name : ''"
+                            @click="page = Pages.BANK_CHECK"/>
                         <div class="separator-wrapper">
                             <div class="separator"></div>
                         </div>
-                        <button class="reset identicon-stack flex-column" @click="addressListOpened = true">
-                        <!-- TODO move it in a IdenticonStack component, since it's & will be used in multiple places-->
-                            <Identicon class="secondary"
-                                v-if="backgroundAddresses[0]" :address="backgroundAddresses[0]"/>
-
-                            <BitcoinIcon class="secondary"
-                                v-if="hasBitcoinAddresses && activeCurrency !== CryptoCurrency.BTC" />
-
-                            <Identicon class="secondary"
-                                v-else-if="backgroundAddresses[1]"
-                                :address="backgroundAddresses[1]"/>
-
-                            <Identicon class="primary"
-                                v-if="activeCurrency === CryptoCurrency.NIM"
-                                :address="activeAddressInfo.address"/>
-
-                            <BitcoinIcon class="primary"
-                                v-else-if="activeCurrency === CryptoCurrency.BTC" />
-                            <label>
-                                {{ activeCurrency === CryptoCurrency.BTC ? 'Bitcoin' : activeAddressInfo.label }}
-                            </label>
-                        </button>
+                        <div class="flex-column">
+                            <IdenticonStack @click="addressListOpened = true" />
+                            <InteractiveShortAddress v-if="activeCurrency === CryptoCurrency.NIM"
+                                :address="activeAddressInfo.address" tooltipPosition="left"/>
+                        </div>
                     </section>
 
-                    <section class="amount-section">
+                    <section class="amount-section" :class="{ orange: insufficientLimit }">
                         <div class="flex-row primary-amount">
                             <AmountInput v-model="fiatAmount"
-                                :max="currentLimitFiat ? currentLimitFiat * 1e2 : undefined"
                                 :decimals="fiatCurrencyInfo.decimals"
                                 placeholder="0.00" ref="$eurAmountInput"
                             >
@@ -162,7 +137,6 @@
                                 </g>
                             </svg>
                             <AmountInput v-model="cryptoAmount"
-                                :max="currentLimitCrypto ? currentLimitCrypto : undefined"
                                 :decimals="activeCurrency === CryptoCurrency.BTC ? btcUnit.decimals : 5">
                                 <span class="ticker" slot="suffix">
                                     {{ activeCurrency === CryptoCurrency.BTC
@@ -172,6 +146,14 @@
                             </AmountInput>
                         </span>
                     </section>
+
+                    <MessageTransition class="message-section">
+                        <template v-if="insufficientLimit">
+                            <!-- TEMP: wording TBD -->
+                            {{ $t('Max swappable amount is {amount} EUR', { amount: currentLimitFiat }) }}<br />
+                            <a @click="buyMax">{{ $t('Buy max') }}</a>
+                        </template>
+                    </MessageTransition>
                 </PageBody>
 
                 <SwapModalFooter
@@ -221,7 +203,7 @@
                     :nimAddress="activeAddressInfo.address"
                     :error="swap.error"
                     :manualFunding="true"
-                    :oasisLimitExceeded="oasisLimitExceeded"
+                    :oasisBuyLimitExceeded="oasisBuyLimitExceeded"
                     @finished="finishSwap"
                     @cancel="finishSwap"
                 >
@@ -286,10 +268,7 @@ import {
     AlertTriangleIcon,
 } from '@nimiq/vue-components';
 import { useAddressStore } from '@/stores/Address';
-import { CurrencyInfo } from '@nimiq/utils';
 import {
-    Estimate,
-    getEstimate,
     RequestAsset,
     SwapAsset,
     PreSwap,
@@ -298,7 +277,6 @@ import {
     getSwap,
     Swap,
     AssetList,
-    getAssets,
 } from '@nimiq/fastspot-api';
 import Config from 'config';
 import {
@@ -310,7 +288,7 @@ import {
 import { NetworkClient } from '@nimiq/network-client';
 import { captureException } from '@sentry/vue';
 import { getNetworkClient } from '@/network';
-import { BankInfos, SwapState, useSwapsStore } from '@/stores/Swaps';
+import { SwapState, useSwapsStore } from '@/stores/Swaps';
 import { useNetworkStore } from '@/stores/Network';
 import { useFiatStore } from '@/stores/Fiat';
 import { useAccountStore } from '@/stores/Account';
@@ -325,20 +303,15 @@ import {
     sandboxMockClearHtlc,
     TransactionType,
     SepaClearingInstruction,
-    ClearingStatus,
-    ClearingInfo,
-    DeniedReason,
 } from '@/lib/OasisApi';
 import { setupSwap } from '@/hub';
 import { getElectrumClient } from '@/electrum';
-import { calculateDisplayedDecimals } from '@/lib/NumberFormatting';
 import { estimateFees } from '@/lib/BitcoinTransactionUtils';
 import Modal from './Modal.vue';
 import BuyCryptoBankCheckOverlay from './overlays/BuyCryptoBankCheckOverlay.vue';
 import AddressList from '../AddressList.vue';
 import FiatConvertedAmount from '../FiatConvertedAmount.vue';
 import AmountInput from '../AmountInput.vue';
-import BankIcon from '../icons/BankIcon.vue';
 import SwapAnimation from '../swap/SwapAnimation.vue';
 import Amount from '../Amount.vue';
 import FlameIcon from '../icons/FlameIcon.vue';
@@ -349,6 +322,24 @@ import SwapSepaFundingInstructions from '../swap/SwapSepaFundingInstructions.vue
 import SwapModalFooter from '../swap/SwapModalFooter.vue';
 import { useSwapLimits } from '../../composables/useSwapLimits';
 import { useWindowSize } from '../../composables/useWindowSize';
+import IdenticonStack from '../IdenticonStack.vue';
+import InteractiveShortAddress from '../InteractiveShortAddress.vue';
+import BankIconButton from '../BankIconButton.vue';
+import MessageTransition from '../MessageTransition.vue';
+import {
+    calculateFees,
+    capDecimals,
+    currentLimitCrypto,
+    currentLimitFiat,
+    estimate,
+    eurPerBtc,
+    eurPerNim,
+    fetchAssets,
+    fiatCurrencyInfo,
+    getFiatSwapParameters,
+} from '../../lib/swap/utils/CommonUtils';
+import { oasisBuyLimitExceeded, updateBuyEstimate } from '../../lib/swap/utils/BuyUtils';
+import { Bank, useBankStore } from '../../stores/Bank';
 
 enum Pages {
     WELCOME,
@@ -362,14 +353,20 @@ const ESTIMATE_UPDATE_DEBOUNCE_DURATION = 500; // ms
 export default defineComponent({
     setup(props, context) {
         const { activeAccountInfo, activeCurrency } = useAccountStore();
-        const { addressInfos, activeAddressInfo, activeAddress } = useAddressStore();
-        const { activeSwap: swap, userBank, setUserBank } = useSwapsStore();
+        const { activeAddressInfo, activeAddress } = useAddressStore();
+        const { exchangeRates } = useFiatStore();
         const { btcUnit } = useSettingsStore();
+        const { activeSwap: swap } = useSwapsStore();
+        const { banks, setBank } = useBankStore();
+
+        const { width } = useWindowSize();
+        const { limits } = useSwapLimits({ nimAddress: activeAddress.value! });
+
+        const $eurAmountInput = ref<typeof AmountInput & { focus(): void } | null>(null);
 
         const addressListOpened = ref(false);
         const selectedFiatCurrency = ref(FiatCurrency.EUR);
-        const estimate = ref<Estimate>(null);
-        const page = ref(userBank.value ? Pages.SETUP_BUY : Pages.WELCOME);
+        const page = ref(banks.value.sepa ? Pages.SETUP_BUY : Pages.WELCOME);
 
         const assets = ref<AssetList>(null);
 
@@ -408,73 +405,33 @@ export default defineComponent({
             },
         });
 
+        // Does not need to be reactive, as the config doesn't change during runtime.
+        const isMainnet = Config.environment === ENV_MAIN;
         const isDev = Config.environment === ENV_DEV;
+
+        const insufficientLimit = computed(() => (
+            (_cryptoAmount.value > (currentLimitCrypto.value || 0))
+            || (_fiatAmount.value > (currentLimitFiat.value || 0) * 1e2)
+        ));
 
         const canSign = computed(() =>
             fiatAmount.value
             && !estimateError.value && !swapError.value
             && estimate.value
-            && userBank.value
+            && banks.value.sepa
             && limits.value?.current.usd
-            && !fetchingEstimate.value,
+            && !fetchingEstimate.value
+            && !insufficientLimit.value,
         );
-
-        const { width } = useWindowSize();
 
         onMounted(() => {
             if (!swap.value) {
                 fetchAssets();
                 if (width.value > 700) {
-                    // @ts-expect-error Property 'focus' does not exist on type 'VueProxy<AmountInput>'
                     if ($eurAmountInput.value) $eurAmountInput.value.focus();
                 }
             }
         });
-
-        const { exchangeRates } = useFiatStore();
-
-        const { limits, nimAddress: limitsNimAddress, recalculate: recalculateLimits } = useSwapLimits({
-            nimAddress: activeAddress.value!,
-        });
-
-        // Re-run limit calculation when address changes
-        watch([activeCurrency, activeAddress], ([currency, address]) => {
-            if (currency === CryptoCurrency.NIM) {
-                limitsNimAddress.value = address || undefined;
-            } else {
-                limitsNimAddress.value = undefined;
-            }
-        }, { lazy: true });
-
-        // Re-run limit calculation when exchange rates change
-        watch(exchangeRates, () => {
-            if (limits.value) recalculateLimits();
-        }, { lazy: true, deep: true });
-
-        const currentLimitFiat = computed(() => {
-            if (!limits.value) return null;
-
-            const nimRate = exchangeRates.value[CryptoCurrency.NIM][selectedFiatCurrency.value];
-            if (!nimRate) return null;
-
-            return Math.floor((limits.value.current.luna / 1e5) * nimRate);
-        });
-
-        const currentLimitCrypto = computed(() => {
-            if (!currentLimitFiat.value) return null;
-
-            const rate = exchangeRates.value[activeCurrency.value][selectedFiatCurrency.value];
-            if (!rate) return null;
-
-            return capDecimals(
-                (currentLimitFiat.value / rate) * (activeCurrency.value === CryptoCurrency.NIM ? 1e5 : 1e8),
-                activeCurrency.value.toUpperCase() as SwapAsset,
-            );
-        });
-
-        async function fetchAssets() {
-            assets.value = await getAssets();
-        }
 
         function onClose() {
             if (addressListOpened.value === true) {
@@ -486,48 +443,11 @@ export default defineComponent({
             }
         }
 
-        function onBankSelected(bank: BankInfos) {
-            setUserBank(bank);
+        function onBankSelected(bank: Bank) {
+            setBank(bank);
             page.value = Pages.SETUP_BUY;
             addressListOpened.value = false;
         }
-
-        const backgroundAddresses = computed(() =>
-            addressInfos.value
-                .slice(0, 3)
-                .filter((addressInfo) => activeCurrency.value !== CryptoCurrency.NIM
-                    || addressInfo.address !== activeAddressInfo.value!.address)
-                .slice(0, 2)
-                .map((addressInfo) => addressInfo.address),
-        );
-
-        const fiatCurrencyInfo = computed(() =>
-            new CurrencyInfo(selectedFiatCurrency.value),
-        );
-
-        const eurPerNim = computed(() => {
-            const data = estimate.value;
-            if (data && data.to.asset === SwapAsset.NIM) {
-                const eur = data.from.amount - data.from.serviceEscrowFee - data.from.serviceNetworkFee;
-                const nim = data.to.amount + data.to.serviceNetworkFee;
-
-                return (eur / 100) / (nim / 1e5);
-            }
-
-            return exchangeRates.value[CryptoCurrency.NIM][selectedFiatCurrency.value];
-        });
-
-        const eurPerBtc = computed(() => {
-            const data = estimate.value;
-            if (data && data.to.asset === SwapAsset.BTC) {
-                const eur = data.from.amount - data.from.serviceEscrowFee - data.from.serviceNetworkFee;
-                const btc = data.to.amount + data.to.serviceNetworkFee;
-
-                return (eur / 100) / (btc / 1e8);
-            }
-
-            return exchangeRates.value[CryptoCurrency.BTC][selectedFiatCurrency.value];
-        });
 
         const fiatFees = computed(() => {
             const data = estimate.value;
@@ -542,7 +462,8 @@ export default defineComponent({
                 if (activeCurrency.value === CryptoCurrency.NIM) {
                     // Settlement
                     const perFee = 0
-                        || (estimate.value && estimate.value.to.asset === SwapAsset.NIM && estimate.value.to.feePerUnit)
+                        || (estimate.value && estimate.value.to.asset === SwapAsset.NIM
+                            && estimate.value.to.feePerUnit)
                         || (assets.value && assets.value[SwapAsset.NIM].feePerUnit)
                         || 0;
                     // 135 extra weight units for BTC HTLC settlement tx
@@ -557,7 +478,8 @@ export default defineComponent({
                 if (activeCurrency.value === CryptoCurrency.BTC) {
                     // Settlement
                     const perFee = 0
-                        || (estimate.value && estimate.value.to.asset === SwapAsset.BTC && estimate.value.to.feePerUnit)
+                        || (estimate.value && estimate.value.to.asset === SwapAsset.BTC
+                            && estimate.value.to.feePerUnit)
                         || (assets.value && assets.value[SwapAsset.BTC].feePerUnit)
                         || 1;
                     // 135 extra weight units for BTC HTLC settlement tx
@@ -584,8 +506,8 @@ export default defineComponent({
                 };
             }
 
-            const myEurFee = data.from.fee;
-            const theirEurFee = data.from.serviceEscrowFee + data.from.serviceNetworkFee;
+            const myEurFee = data.from.fee + data.from.serviceEscrowFee;
+            const theirEurFee = data.from.serviceNetworkFee;
 
             const oasisFeeFiat = (myEurFee + theirEurFee) / 100;
             const oasisFeePercentage = oasisFeeFiat === Config.oasis.minFee
@@ -623,135 +545,21 @@ export default defineComponent({
             };
         });
 
-        function calculateFees(feesPerUnit = { eur: 0, nim: 0, btc: 0 }): {
-            fundingFee: number,
-            settlementFee: number,
-        } {
-            let fundingFee: number | null = null;
-            let settlementFee: number | null = null;
-
-            // EUR
-            fundingFee = feesPerUnit.eur
-                || (estimate.value && estimate.value.from.asset === SwapAsset.EUR && estimate.value.from.fee)
-                || 0;
-
-            if (activeCurrency.value === CryptoCurrency.NIM) {
-                const perFee = feesPerUnit.nim
-                    || (estimate.value && estimate.value.to.asset === SwapAsset.NIM && estimate.value.to.feePerUnit)
-                    || (assets.value && assets.value[SwapAsset.NIM].feePerUnit)
-                    || 0;
-                // 233 = NIM HTLC settlement tx size
-                settlementFee = perFee * 233;
-            }
-
-            if (activeCurrency.value === CryptoCurrency.BTC) {
-                const perFee = feesPerUnit.btc
-                    || (estimate.value && estimate.value.to.asset === SwapAsset.BTC && estimate.value.to.feePerUnit)
-                    || (assets.value && assets.value[SwapAsset.BTC].feePerUnit)
-                    || 1;
-                // 135 extra weight units for BTC HTLC settlement tx
-                settlementFee = estimateFees(1, 1, perFee, 135);
-            }
-
-            if (fundingFee === null || settlementFee === null) throw new Error('Invalid swap direction');
-
-            return {
-                fundingFee,
-                settlementFee,
-            };
-        }
-
-        function getSwapParameters() {
-            const toSwapAsset = activeCurrency.value === CryptoCurrency.BTC
-                ? SwapAsset.BTC
-                : SwapAsset.NIM;
-
-            const fees = calculateFees();
-
-            if (_fiatAmount.value) {
-                return {
-                    from: { [SwapAsset.EUR]: (fiatAmount.value - fees.fundingFee) / 100 },
-                    to: toSwapAsset,
-                } as {
-                    from: RequestAsset<SwapAsset.EUR>,
-                    to: SwapAsset.NIM | SwapAsset.BTC,
-                };
-            }
-
-            if (toSwapAsset === SwapAsset.BTC) {
-                return {
-                    from: SwapAsset.EUR,
-                    to: { [toSwapAsset]: (cryptoAmount.value + fees.settlementFee) / 1e8 },
-                } as {
-                    from: SwapAsset.EUR,
-                    to: RequestAsset<SwapAsset.BTC>,
-                };
-            }
-
-            return {
-                from: SwapAsset.EUR,
-                to: { [toSwapAsset]: (cryptoAmount.value + fees.settlementFee) / 1e5 },
-            } as {
-                from: SwapAsset.EUR,
-                to: RequestAsset<SwapAsset.NIM>,
-            };
-        }
-
         async function updateEstimate() {
             clearTimeout(timeoutId);
 
             fetchingEstimate.value = true;
 
-            try {
-                const { from, to } = getSwapParameters();
-
-                const newEstimate = await getEstimate(
-                    // Need to force one of the function signatures
-                    from as RequestAsset<SwapAsset>,
-                    to as SwapAsset,
-                );
-
-                if (!newEstimate.from || !newEstimate.to) {
-                    throw new Error('UNEXPECTED: EUR or crypto price not present in estimate');
-                }
-
-                // Update local fees with latest feePerUnit values
-                const { fundingFee, settlementFee } = calculateFees({
-                    eur: newEstimate.from.fee || 0,
-                    nim: activeCurrency.value === CryptoCurrency.NIM ? newEstimate.to.feePerUnit! : 0,
-                    btc: activeCurrency.value === CryptoCurrency.BTC ? newEstimate.to.feePerUnit! : 0,
-                });
-
-                newEstimate.from.fee = fundingFee;
-                newEstimate.to.fee = settlementFee;
-
-                // Check against minimums
-                if (!newEstimate.from.amount || (newEstimate.to.amount - newEstimate.to.fee) <= 0) {
-                    // If one of the two amounts is 0 or less, that means the fees are higher than the swap amount
-                    if (newEstimate.to.asset === SwapAsset.BTC) {
-                        // Note: This currently only checks BTC fees!
-                        const btcPrice = newEstimate.to;
-                        const toCoinsFactor = 1e8;
-                        const minimumFiat = ((btcPrice.fee + btcPrice.serviceNetworkFee) / toCoinsFactor)
-                            * exchangeRates.value[CryptoCurrency.BTC][selectedFiatCurrency.value]!;
-                        estimateError.value = context.root.$t(
-                            'The fees (currently {amount}) determine the minimum amount.',
-                            { amount: `${selectedFiatCurrency.value.toUpperCase()} ${minimumFiat.toFixed(2)}` },
-                        ) as string;
-                    } else {
-                        estimateError.value = context.root.$t('The fees determine the minimum amount.') as string;
-                    }
-                } // eslint-disable-line brace-style
-
-                else {
-                    estimateError.value = null;
-                }
-
-                estimate.value = newEstimate;
-            } catch (error) {
-                console.error(error); // eslint-disable-line no-console
+            await updateBuyEstimate(_fiatAmount.value
+                ? { fiatAmount: fiatAmount.value }
+                : { cryptoAmount: cryptoAmount.value },
+            ).then(() => {
+                estimateError.value = null;
+            }).catch((error) => {
+                console.warn(error); // eslint-disable-line no-console
                 estimateError.value = error.message;
-            }
+            });
+
             fetchingEstimate.value = false;
         }
 
@@ -767,7 +575,10 @@ export default defineComponent({
                 const btcAddress = availableExternalAddresses.value[0];
 
                 try {
-                    const { from, to } = getSwapParameters();
+                    const { from, to } = getFiatSwapParameters(_fiatAmount.value
+                        ? { from: { asset: SwapAsset.EUR, amount: fiatAmount.value } }
+                        : { to: { amount: cryptoAmount.value } },
+                    );
 
                     swapSuggestion = await createSwap(
                         // Need to force one of the function signatures
@@ -776,7 +587,7 @@ export default defineComponent({
                     );
 
                     // Update local fees with latest feePerUnit values
-                    const { fundingFee, settlementFee } = calculateFees({
+                    const { fundingFee, settlementFee } = calculateFees({ from: FiatCurrency.EUR }, {
                         eur: swapSuggestion.from.fee || 0,
                         nim: activeCurrency.value === CryptoCurrency.NIM ? swapSuggestion.to.feePerUnit! : 0,
                         btc: activeCurrency.value === CryptoCurrency.BTC ? swapSuggestion.to.feePerUnit! : 0,
@@ -820,7 +631,7 @@ export default defineComponent({
                         type: SwapAsset.EUR,
                         value: swapSuggestion.from.amount - swapSuggestion.from.serviceEscrowFee,
                         fee: swapSuggestion.from.fee + swapSuggestion.from.serviceEscrowFee,
-                        bankLabel: userBank.value!.name,
+                        bankLabel: banks.value.sepa!.name,
                     };
                 }
 
@@ -1020,6 +831,7 @@ export default defineComponent({
                         endpoint: new URL(Config.fastspot.apiEndpoint).host,
                         apikey: Config.fastspot.apiKey,
                         redeem: settlementSerializedTx,
+                        // ...(signedTransactions.refundTx ? { refund: signedTransactions.refundTx } : {}),
                     }),
                 }).then(async (response) => {
                     if (!response.ok) {
@@ -1046,7 +858,7 @@ export default defineComponent({
                     page.value = Pages.BANK_CHECK;
                     break;
                 case Pages.BANK_CHECK:
-                    page.value = userBank.value ? Pages.SETUP_BUY : Pages.WELCOME;
+                    page.value = banks.value.sepa ? Pages.SETUP_BUY : Pages.WELCOME;
                     break;
                 default:
                     break;
@@ -1076,33 +888,12 @@ export default defineComponent({
             fetchingEstimate.value = true;
         }
 
-        const hasBitcoinAddresses = computed(() => (activeAccountInfo.value || false)
-            && (activeAccountInfo.value.btcAddresses || false)
-            && activeAccountInfo.value.btcAddresses.external.length > 0);
-
-        function capDecimals(amount: number, asset: SwapAsset) {
-            if (!amount) return 0;
-
-            const numberSign = amount / Math.abs(amount); // 1 or -1
-
-            amount = Math.abs(amount);
-
-            const currencyDecimals = asset === SwapAsset.NIM ? 5 : btcUnit.value.decimals;
-            const displayDecimals = calculateDisplayedDecimals(amount, asset.toLowerCase() as CryptoCurrency);
-            const roundingFactor = 10 ** (currencyDecimals - displayDecimals);
-
-            return Math.floor(amount / roundingFactor) * roundingFactor * numberSign;
-        }
-
         // Update estimate on currency switch
         watch(activeCurrency, () => {
             if (_fiatAmount.value || _cryptoAmount.value) {
                 updateEstimate();
             }
         }, { lazy: true });
-
-        // Does not need to be reactive, as the config doesn't change during runtime.
-        const isMainnet = Config.environment === ENV_MAIN;
 
         function onPaid() {
             if (!isMainnet) sandboxMockClearHtlc(swap.value!.contracts.EUR!.htlc.address);
@@ -1116,39 +907,26 @@ export default defineComponent({
             }
         }
 
-        const oasisLimitExceeded = computed(() => {
-            if (!swap.value) return false;
-            if (!swap.value.fundingTx) return false;
-            const htlc = swap.value.fundingTx as Htlc<HtlcStatus>;
-
-            if (htlc.status !== HtlcStatus.PENDING) return false;
-            const pendingHtlc = htlc as Htlc<HtlcStatus.PENDING>;
-
-            if (pendingHtlc.clearing.status !== ClearingStatus.DENIED) return false;
-            const deniedClearingInfo = pendingHtlc.clearing as ClearingInfo<ClearingStatus.DENIED>;
-
-            return deniedClearingInfo.detail.reason === DeniedReason.LIMIT_EXCEEDED;
-        });
-
-        const $eurAmountInput = ref<typeof AmountInput>(null);
+        function buyMax() {
+            fiatAmount.value = (currentLimitFiat.value || 0) * 1e2;
+        }
 
         return {
+            $eurAmountInput,
             addressListOpened,
             onClose,
             onBankSelected,
             Pages,
             page,
-            backgroundAddresses,
             activeAddressInfo,
             canSign,
             fiatAmount,
             fiatCurrencyInfo,
-            userBank,
+            banks,
             SwapAsset,
             SwapState,
             finishSwap,
             updateEstimate,
-            estimate,
             cryptoAmount,
             swap,
             sign,
@@ -1159,7 +937,6 @@ export default defineComponent({
             eurPerBtc,
             fiatFees,
             limits,
-            hasBitcoinAddresses,
             activeCurrency,
             btcUnit,
             currentLimitFiat,
@@ -1169,8 +946,9 @@ export default defineComponent({
             isMainnet,
             onPaid,
             isDev,
-            oasisLimitExceeded,
-            $eurAmountInput,
+            oasisBuyLimitExceeded,
+            insufficientLimit,
+            buyMax,
         };
     },
     components: {
@@ -1184,7 +962,6 @@ export default defineComponent({
         Identicon,
         AddressList,
         FiatConvertedAmount,
-        BankIcon,
         SwapAnimation,
         Amount,
         FlameIcon,
@@ -1197,6 +974,10 @@ export default defineComponent({
         CircleSpinner,
         AlertTriangleIcon,
         SwapModalFooter,
+        IdenticonStack,
+        InteractiveShortAddress,
+        BankIconButton,
+        MessageTransition,
     },
 });
 </script>
@@ -1226,32 +1007,28 @@ export default defineComponent({
     font-size: var(--body-size);
 }
 
-.page.closed-beta {
-    text-align: center;
-    align-items: center;
-
-    svg.welcome-euro-logo {
-        margin-top: 8rem;
-        margin-bottom: 2rem;
-    }
-}
-
 .page-body {
     justify-content: space-between;
     align-items: center;
     flex-grow: 1;
 }
 
-svg.welcome-euro-logo {
-    width: 10.5rem;
-    height: 10.5rem;
-    margin-bottom: 3rem;
-}
-
 .welcome.page-body {
-    padding-top: 6.25rem;
     width: 52.5rem;
     max-width: 100%;
+    border-radius: 1.25rem;
+    padding: {
+        top: 23.5rem; // 26rem without .beta-access
+        bottom: 4rem;
+        left: 5rem;
+        right: 6rem;
+    };
+    background: {
+        image: url('../../assets/buy-welcome-background.png');
+        repeat: no-repeat;
+        position: top center;
+        size: 100% auto;
+    };
 
     .welcome-text {
         text-align: center;
@@ -1421,19 +1198,20 @@ svg.welcome-euro-logo {
 
     .identicon-section {
         justify-content: space-around;
-        align-items: center;
+        align-items: stretch;
         align-self: stretch;
         margin-bottom: 3.5rem;
 
-        label {
-            margin-top: 1.875rem;
-            text-align: center;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            width: 100%;
-            cursor: inherit;
-            mask: linear-gradient(90deg , white, white calc(100% - 3rem), rgba(255,255,255, 0));
+        & > .flex-column {
+            align-items: center;
+
+            .identicon-stack {
+                padding-bottom: 4rem;
+            }
+
+            .interactive-short-address {
+                margin-top: -3.5rem;
+            }
         }
 
         .separator-wrapper {
@@ -1446,6 +1224,7 @@ svg.welcome-euro-logo {
 
             position: relative;
             flex-grow: 1;
+            align-self: center;
             overflow: hidden;
             mask: radial-gradient(circle at center, white, white calc(100% - 3rem), rgba(255,255,255, 0));
 
@@ -1467,94 +1246,35 @@ svg.welcome-euro-logo {
         }
     }
 
-    .bank-infos {
-        align-items: center;
-        width: 18rem;
-        border-radius: 0.75rem;
-        padding: 1rem;
-
-        &:hover,
-        &:focus {
-            background: var(--nimiq-highlight-bg);
-        }
-
-        svg {
-            width: 9rem;
-            height: 9rem;
-        }
-    }
-
-    .identicon-stack {
-        align-items: stretch;
-        border-radius: 0.75rem;
-        padding: 1rem;
-        position: relative;
-        width: 18rem;
-
-        svg.bitcoin {
-            color: var(--bitcoin-orange);
-            background: radial-gradient(circle at center, white 40%, transparent, transparent);
-            border-radius: 50%;
-        }
-
-        .primary {
-            position: relative;
-            width: 9rem;
-            height: 9rem;
-            margin: -0.5rem auto 0;
-        }
-
-        .secondary {
-            width: 7.5rem;
-            position: absolute;
-            top: 1.375rem;
-            opacity: 0.4;
-
-            transition:
-                transform var(--movement-duration) var(--nimiq-ease),
-                opacity var(--movement-duration) var(--nimiq-ease);
-
-            &:first-child {
-                left: 3rem;
-            }
-
-            &:nth-child(2) {
-                right: 3rem;
-
-                &.bitcoin {
-                    right: 3.25rem;
-                }
-            }
-
-            &.bitcoin {
-                height: 7rem;
-                width: 7rem;
-                margin-top: 0.25rem;
-            }
-        }
-
-        &:hover,
-        &:focus {
-            background: var(--nimiq-highlight-bg);
-
-            .secondary:first-child {
-                transform: translateX(-0.375rem) scale(1.05);
-                opacity: 0.5;
-            }
-
-            .secondary:nth-child(2) {
-                transform: translateX(0.375rem) scale(1.05);
-                opacity: 0.5;
-            }
-        }
-
-        label {
-            cursor: pointer;
-        }
-    }
-
     .amount-section {
         text-align: center;
+        margin-top: 3rem;
+        margin-bottom: 2rem;
+
+        &.orange {
+            color: var(--nimiq-orange);
+            transition: color 200ms cubic-bezier(0.5, 0, 0.15, 1);
+
+            .amount-input {
+                &, &:hover, &:focus {
+                    color: var(--nimiq-orange);
+                    transition: color 200ms cubic-bezier(0.5, 0, 0.15, 1);
+
+                    /deep/ .nq-input,
+                    /deep/ .label-input + span,
+                    /deep/ .label-input:focus-within + span {
+                        --border-color: rgba(252, 135, 2, 0.3); // --nimiq-orange 0.3 opacity
+                        color: var(--nimiq-orange);
+
+                        transition: {
+                            property: border, color;
+                            duration: 200ms;
+                            timing-function: cubic-bezier(0.5, 0, 0.15, 1);
+                        }
+                    }
+                }
+            }
+        }
 
         .primary-amount {
             align-items: flex-end;
@@ -1605,6 +1325,31 @@ svg.welcome-euro-logo {
                     font-size: 2.5rem !important;
                     padding: 0.375rem 0.75rem;
                 }
+            }
+        }
+    }
+
+    .message-section.message-transition {
+        width: 100%;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 21px;
+        text-align: center;
+        color: var(--nimiq-orange);
+        --message-transition-duration: 200ms;
+
+        a {
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        & /deep/ {
+            .fadeY-enter {
+                transform: translateY(calc(21px / 4)) !important;
+            }
+
+            .fadeY-leave-to {
+                transform: translateY(calc(-21px / 4)) !important;
             }
         }
     }
