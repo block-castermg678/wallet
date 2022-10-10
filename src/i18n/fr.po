@@ -795,19 +795,23 @@ msgstr "Terminé"
 
 #: src/components/modals/HistoryExportModal.vue:24
 msgid "Download .csv file"
-msgstr ""
+msgstr "Télécharger le fichier .csv"
 
 #: src/components/modals/HistoryExportModal.vue:9
 msgid ""
 "Download all transactions of this account as a file, for tax reasons or "
 "other."
 msgstr ""
+"Téléchargez toutes les transactions de cette adresse dans un fichier pour "
+"des raisons fiscales ou autres."
 
 #: src/components/modals/HistoryExportModal.vue:6
 msgid ""
 "Download all transactions of this address as a file, for tax reasons or "
 "other."
 msgstr ""
+"Téléchargez toutes les transactions de cette adresse dans un fichier pour "
+"des raisons fiscales ou autres."
 
 #: src/components/modals/BtcSendModal.vue:98
 msgid "Duration and fees are estimates."
@@ -906,11 +910,11 @@ msgstr "Expiré"
 #: src/components/layouts/AddressOverview.vue:72
 #: src/components/modals/AccountMenuModal.vue:30
 msgid "Export History"
-msgstr ""
+msgstr "Exporter l'historique"
 
 #: src/components/modals/HistoryExportModal.vue:4
 msgid "Export your history"
-msgstr ""
+msgstr "Exporter votre historique"
 
 #: src/components/modals/SendModal.vue:454
 msgid "express"
@@ -1006,7 +1010,7 @@ msgstr "Général"
 
 #: src/components/modals/HistoryExportModal.vue:50
 msgid "Generic"
-msgstr ""
+msgstr "Générique"
 
 #: src/components/modals/TradeModal.vue:26
 #: src/components/modals/TradeModal.vue:46
@@ -2173,7 +2177,7 @@ msgstr "Cela met en général un à deux jours ouvrés."
 
 #: src/components/modals/HistoryExportModal.vue:15
 msgid "Timeframe"
-msgstr ""
+msgstr "Période"
 
 #: src/components/modals/TradeModal.vue:36
 #: src/components/modals/TradeModal.vue:56
