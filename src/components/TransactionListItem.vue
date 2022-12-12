@@ -118,12 +118,12 @@ export default defineComponent({
 
         const state = computed(() => props.transaction.state);
 
-        const isIncoming = computed(() => {
-            const haveSender = !!addresses$.addressInfos[props.transaction.sender];
-            const haveRecipient = !!addresses$.addressInfos[props.transaction.recipient];
+        const isIncoming = computed(() => { // eslint-disable-line arrow-body-style
+            // const haveSender = !!addresses$.addressInfos[props.transaction.sender];
+            // const haveRecipient = !!addresses$.addressInfos[props.transaction.recipient];
 
-            if (haveSender && !haveRecipient) return false;
-            if (!haveSender && haveRecipient) return true;
+            // if (haveSender && !haveRecipient) return false;
+            // if (!haveSender && haveRecipient) return true;
 
             // Fall back to comparing with active address
             return props.transaction.recipient === activeAddress.value;
