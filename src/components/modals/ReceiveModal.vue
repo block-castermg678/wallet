@@ -16,9 +16,7 @@
                 <QrCodeIcon/>
             </button>
             <Identicon :address="activeAddressInfo.address"/>
-            <Copyable :text="activeAddressInfo.address">
-                <AddressDisplay :address="activeAddressInfo.address"/>
-            </Copyable>
+            <AddressDisplay :address="activeAddressInfo.address" :copyable="true"/>
             <button
                 v-if="activeAddressInfo.type === AddressType.BASIC"
                 @click="receiveLinkOverlayOpened = true"
@@ -50,8 +48,6 @@ import {
     Identicon,
     AddressDisplay,
     QrCodeIcon,
-    QrCode,
-    Copyable,
 } from '@nimiq/vue-components';
 import Modal, { disableNextModalTransition } from './Modal.vue';
 import { useAddressStore, AddressType } from '../../stores/Address';
@@ -92,11 +88,9 @@ export default defineComponent({
         Identicon,
         AddressDisplay,
         QrCodeIcon,
-        QrCode,
-        Copyable,
         PaymentLinkOverlay,
         QrCodeOverlay,
-    } as any,
+    },
 });
 </script>
 
