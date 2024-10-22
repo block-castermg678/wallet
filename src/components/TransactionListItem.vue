@@ -26,6 +26,8 @@
             <BitcoinIcon v-else-if="swapData && swapData.asset === SwapAsset.BTC"/>
             <UsdcIcon v-else-if="swapData
                 && (swapData.asset === SwapAsset.USDC || swapData.asset === SwapAsset.USDC_MATIC)"/>
+            <UsdtIcon v-else-if="swapData
+                && (swapData.asset === SwapAsset.USDT)"/>
             <BankIcon v-else-if="swapData && swapData.asset === SwapAsset.EUR"/>
             <Identicon v-else :address="peerAddress" />
             <div v-if="isCashlink" class="cashlink-or-swap"><CashlinkXSmallIcon/></div>
@@ -89,6 +91,7 @@ import UnclaimedCashlinkIcon from './icons/UnclaimedCashlinkIcon.vue';
 // import HistoricValueIcon from './icons/HistoricValueIcon.vue';
 import BitcoinIcon from './icons/BitcoinIcon.vue';
 import UsdcIcon from './icons/UsdcIcon.vue';
+import UsdtIcon from './icons/UsdtIcon.vue';
 import BankIcon from './icons/BankIcon.vue';
 import SwapSmallIcon from './icons/SwapSmallIcon.vue';
 import { FIAT_PRICE_UNAVAILABLE, CASHLINK_ADDRESS, BANK_ADDRESS } from '../lib/Constants';
@@ -157,6 +160,7 @@ export default defineComponent({
         // HistoricValueIcon,
         BitcoinIcon,
         UsdcIcon,
+        UsdtIcon,
         BankIcon,
         SwapSmallIcon,
         TransactionListOasisPayoutStatus,
@@ -261,6 +265,10 @@ svg {
 
             &.usdc {
                 color: var(--usdc-blue);
+            }
+
+            &.usdt {
+                color: var(--usdt-green);
             }
         }
 
