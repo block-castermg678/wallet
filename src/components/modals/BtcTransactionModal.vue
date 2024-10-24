@@ -92,6 +92,8 @@
                             :address="peerAddresses[0]"/>
                         <UsdcIcon v-else-if="swapData
                             && (swapData.asset === SwapAsset.USDC || swapData.asset === SwapAsset.USDC_MATIC)"/>
+                        <UsdtIcon v-else-if="swapData
+                            && (swapData.asset === SwapAsset.USDT)"/>
                         <BankIcon v-else-if="swapData && swapData.asset === SwapAsset.EUR"/>
                         <Avatar v-else :label="!isCancelledSwap ? peerLabel || '' : ''"/>
                         <SwapMediumIcon/>
@@ -145,6 +147,8 @@
                             :address="peerAddresses[0]"/>
                         <UsdcIcon v-else-if="swapData
                             && (swapData.asset === SwapAsset.USDC || swapData.asset === SwapAsset.USDC_MATIC)"/>
+                        <UsdtIcon v-else-if="swapData
+                            && (swapData.asset === SwapAsset.USDT)"/>
                         <BankIcon v-else-if="swapData && swapData.asset === SwapAsset.EUR"/>
                         <Avatar v-else :label="!isCancelledSwap ? peerLabel || '' : ''"/>
                         <SwapMediumIcon/>
@@ -355,6 +359,7 @@ import TransactionDetailOasisPayoutStatus from '../TransactionDetailOasisPayoutS
 import { useUsdcTransactionsStore, Transaction as UsdcTransaction } from '../../stores/UsdcTransactions';
 import { useBtcTransactionInfo } from '../../composables/useBtcTransactionInfo';
 import UsdcIcon from '../icons/UsdcIcon.vue';
+import UsdtIcon from '../icons/UsdtIcon.vue';
 
 export default defineComponent({
     name: 'btc-transaction-modal',
@@ -603,6 +608,7 @@ export default defineComponent({
         SwapMediumIcon,
         TransactionDetailOasisPayoutStatus,
         UsdcIcon,
+        UsdtIcon,
     },
 });
 </script>
@@ -757,6 +763,10 @@ export default defineComponent({
 
     svg.usdc {
         color: var(--usdc-blue);
+    }
+
+    svg.usdt {
+        color: var(--usdt-green);
     }
 }
 
